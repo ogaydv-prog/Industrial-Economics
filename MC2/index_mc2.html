@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Industrial Economics • Midterm Control 2 • AlmaU SDTE</title>
+    <title>Industrial Economics • Midterm Control 2 • AlmaU • School of Digital Technologies and Economics (SDTI)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
@@ -48,14 +48,17 @@
     <header class="sticky top-0 z-50 bg-slate-950/95 backdrop-blur border-b border-slate-800 px-4 py-3">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-indigo-600/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400 font-black">
-                    IE
+                <div class="h-10 px-2 rounded-xl bg-white border border-slate-700 flex items-center justify-center overflow-hidden shadow-sm shrink-0">
+                    <img src="almau.jpg" alt="AlmaU Logo" class="h-8 w-auto object-contain"
+                         onerror="this.parentElement.innerHTML='<span class=\'text-indigo-600 font-black text-xs px-1\'>AlmaU</span>'">
                 </div>
                 <div>
                     <h1 id="ui-header-title" class="text-sm font-bold text-white tracking-wide">
-                        AlmaU • ШЦТиЭ • Industrial Economics (РК 2)
+                        AlmaU • SDTI • Industrial Economics • Рубежный контроль 2
                     </h1>
-                    <p id="ui-header-sub" class="text-[11px] text-slate-400">Air Astana Group vs US Majors • Anti-Cheat Protected</p>
+                    <p id="ui-header-sub" class="text-[11px] text-slate-400">
+                        School of Digital Technologies and Economics (SDTI) • Air Astana Group vs US Majors
+                    </p>
                 </div>
             </div>
 
@@ -146,11 +149,20 @@
         <!-- БЛОК АВТОРИЗАЦИИ И ВЫБОРА СТУДЕНТА -->
         <section id="auth-section" class="card p-6 border-t-4 border-cyan-500 space-y-4">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                    <h2 id="ui-auth-title" class="text-lg font-bold text-white">Допуск к Рубежному Контролю 2</h2>
-                    <p id="ui-auth-desc" class="text-xs text-slate-400 mt-1">
-                        Выберите ФИО и введите код доступа. После входа запустится таймер 75:00 и режим анти-читинга.
-                    </p>
+                <div class="flex items-center gap-4">
+                    <div class="h-14 px-3 rounded-2xl bg-white border border-slate-700 flex items-center justify-center overflow-hidden shadow-md shrink-0">
+                        <img src="almau.jpg" alt="AlmaU • School of Digital Technologies and Economics (SDTI)" class="h-11 w-auto object-contain"
+                             onerror="this.parentElement.style.display='none'">
+                    </div>
+                    <div>
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-cyan-400">
+                            AlmaU • School of Digital Technologies and Economics (SDTI)
+                        </div>
+                        <h2 id="ui-auth-title" class="text-lg font-bold text-white">Допуск к Рубежному контролю 2</h2>
+                        <p id="ui-auth-desc" class="text-xs text-slate-400 mt-1">
+                            Выберите ФИО и введите код доступа. После входа запустится таймер 75:00 и режим анти-читинга.
+                        </p>
+                    </div>
                 </div>
                 <div id="ui-auth-warn" class="text-[11px] text-amber-300 bg-amber-950/40 border border-amber-800/50 px-3 py-2 rounded-xl">
                     <i class="fas fa-triangle-exclamation mr-1"></i>
@@ -173,7 +185,7 @@
                 <div class="flex items-end">
                     <button type="button" id="ui-start-btn" onclick="startExamSession()"
                         class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs py-3.5 px-4 rounded-xl transition shadow-lg shadow-indigo-950">
-                        <i class="fas fa-play mr-1.5"></i> <span>Начать экзамен (75 мин)</span>
+                        <i class="fas fa-play mr-1.5"></i> <span>Начать Рубежный контроль 2 (75 мин)</span>
                     </button>
                 </div>
             </div>
@@ -251,7 +263,7 @@
             <div id="ac-modal-body-en" class="text-xs text-slate-300 leading-relaxed bg-slate-950 p-3.5 rounded-xl border border-slate-800"></div>
             <button type="button" onclick="closeAntiCheatWarning()"
                 class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs uppercase tracking-wider">
-                Я понял(а), вернуться к экзамену / I Understand, Return to Exam
+                Я понял(а), вернуться к Рубежному контролю 2 / I Understand, Return to Midterm Control 2
             </button>
         </div>
     </div>
@@ -260,7 +272,7 @@
     <div id="exam-lock-screen" class="fixed inset-0 z-[9999] hidden bg-rose-950/95 backdrop-blur-md flex items-center justify-center p-4">
         <div class="max-w-xl w-full bg-slate-950 border-2 border-rose-500 rounded-2xl p-8 text-center space-y-4 shadow-2xl">
             <i class="fas fa-ban text-5xl text-rose-500"></i>
-            <h2 id="lock-screen-title" class="text-xl font-black text-white uppercase">ЭКЗАМЕН ЗАБЛОКИРОВАН / EXAM LOCKED</h2>
+            <h2 id="lock-screen-title" class="text-xl font-black text-white uppercase">РУБЕЖНЫЙ КОНТРОЛЬ 2 ЗАБЛОКИРОВАН / MIDTERM CONTROL 2 LOCKED</h2>
             <p id="lock-screen-reason-ru" class="text-sm text-rose-200 leading-relaxed"></p>
             <p id="lock-screen-reason-en" class="text-xs text-slate-400 leading-relaxed"></p>
             <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs font-mono text-slate-300">
@@ -287,22 +299,22 @@
 
         const UI_DICT = {
             ru: {
-                headerTitle: "AlmaU • ШЦТиЭ • Industrial Economics (РК 2)",
-                headerSub: "Air Astana Group vs US Majors • Защита от списывания активна",
+                headerTitle: "AlmaU • SDTI • Industrial Economics • Рубежный контроль 2",
+                headerSub: "School of Digital Technologies and Economics (SDTI) • Air Astana Group vs US Majors",
                 shieldOk: (n) => `Защита: ${n} / 3`,
                 shieldWarn: (n) => `Нарушения: ${n} / 3`,
                 calcBtn: "Калькулятор",
                 calcHeader: "Калькулятор",
                 langBtn: "RU → EN",
                 profTitle: "Панель преподавателя",
-                authTitle: "Допуск к Рубежному Контролю 2",
+                authTitle: "Допуск к Рубежному контролю 2",
                 authDesc: "Выберите ФИО и введите код доступа. После входа запустится таймер 75:00 и режим анти-читинга.",
                 authWarn: "Запрещено переключать вкладки и использовать Copy/Paste (3 попытки = блокировка).",
                 lblStudent: "ФИО Студента",
                 selPlaceholder: "-- Выберите из списка группы --",
                 lblCode: "Код доступа",
                 codePlaceholder: "Введите код РК 2",
-                startBtn: "Начать экзамен (75 мин)",
+                startBtn: "Начать Рубежный контроль 2 (75 мин)",
                 submitHint: '<strong class="text-white">Завершение работы:</strong> перед отправкой проверьте объём текста (≥70 и ≥100 слов) и число в Части 2.',
                 submitBtn: "Отправить в ведомость РК 2",
                 passportOk: '<i class="fas fa-check-circle mr-1"></i> Ответы отправлены в Google Таблицу!',
@@ -312,8 +324,8 @@
                 passportTokenLbl: "Резервный крипто-токен (на случай сбоя сети):"
             },
             en: {
-                headerTitle: "AlmaU • SDTE • Industrial Economics (MC 2)",
-                headerSub: "Air Astana Group vs US Majors • Anti-Cheat Protected",
+                headerTitle: "AlmaU • SDTI • Industrial Economics • Midterm Control 2",
+                headerSub: "School of Digital Technologies and Economics (SDTI) • Air Astana Group vs US Majors",
                 shieldOk: (n) => `Shield: ${n} / 3`,
                 shieldWarn: (n) => `Violations: ${n} / 3`,
                 calcBtn: "Calculator",
@@ -327,7 +339,7 @@
                 selPlaceholder: "-- Select from group roster --",
                 lblCode: "Access Code",
                 codePlaceholder: "Enter MC 2 code",
-                startBtn: "Start Exam (75 min)",
+                startBtn: "Start Midterm Control 2 (75 min)",
                 submitHint: '<strong class="text-white">Final Submission:</strong> verify word counts (≥70 & ≥100 words) and your numeric answer in Part 2 before submitting.',
                 submitBtn: "Submit to MC 2 Gradebook",
                 passportOk: '<i class="fas fa-check-circle mr-1"></i> Answers transmitted to Google Sheets Gradebook!',
@@ -411,7 +423,7 @@
                 return;
             }
             if (code !== ACCESS_CODE) {
-                notify(currentLang === 'en' ? "Invalid MC 2 Access Code!" : "Неверный код доступа РК 2!", true);
+                notify(currentLang === 'en' ? "Invalid Midterm Control 2 Access Code!" : "Неверный код доступа РК 2!", true);
                 return;
             }
 
@@ -422,7 +434,7 @@
 
             renderCaseAirAstana(currentStudentIdx, currentLang);
             start75MinuteTimer();
-            notify(currentLang === 'en' ? "Exam started! You have 75 minutes." : "Экзамен начат! У вас 75 минут.");
+            notify(currentLang === 'en' ? "Midterm Control 2 started! You have 75 minutes." : "Рубежный контроль 2 начат! У вас 75 минут.");
         }
 
         function toggleLanguage() {
@@ -430,9 +442,7 @@
             applyShellLanguage(currentLang);
 
             if (currentStudentIdx >= 0 && !examLocked) {
-                const existingIframe = document.getElementById('aira-simulator-iframe');
-                if (existingIframe && typeof updateCaseLanguageOnly === 'function') {
-                    // Обновляем тексты заданий и язык внутри iframe БЕЗ перезагрузки самого iframe
+                if (typeof updateCaseLanguageOnly === 'function') {
                     updateCaseLanguageOnly(currentStudentIdx, currentLang);
                 } else {
                     renderCaseAirAstana(currentStudentIdx, currentLang);
@@ -493,7 +503,7 @@
             document.getElementById('lock-screen-reason-ru').textContent =
                 "75 минут, отведённые на Рубежный контроль 2, истекли. Ваши текущие ответы автоматически зафиксированы и отправлены в ведомость.";
             document.getElementById('lock-screen-reason-en').textContent =
-                "The 75-minute exam time limit has expired. Your current answers have been automatically saved and submitted to the gradebook.";
+                "The 75-minute Midterm Control 2 time limit has expired. Your current answers have been automatically saved and submitted to the gradebook.";
             document.getElementById('exam-lock-screen').classList.remove('hidden');
         }
 
@@ -524,10 +534,10 @@
                 document.getElementById('ac-modal-counter').textContent = "Фиксация нарушения №1 / Violation #1 Recorded";
                 document.getElementById('ac-modal-body-ru').innerHTML =
                     `<strong>Обнаружено нарушение:</strong> ${reasonRu}.<br><br>` +
-                    `При <strong>втором</strong> нарушении весь ваш введённый текст будет <strong>немедленно аннулирован</strong>. При <strong>третьем</strong> — экзамен будет заблокирован.`;
+                    `При <strong>втором</strong> нарушении весь ваш введённый текст будет <strong>немедленно аннулирован</strong>. При <strong>третьем</strong> — Рубежный контроль 2 будет заблокирован.`;
                 document.getElementById('ac-modal-body-en').innerHTML =
                     `<strong>Violation detected:</strong> ${reasonEn}.<br><br>` +
-                    `Upon a <strong>second</strong> violation, all your entered text will be <strong>immediately erased</strong>. Upon a <strong>third</strong> violation, your exam will be permanently locked.`;
+                    `Upon a <strong>second</strong> violation, all your entered text will be <strong>immediately erased</strong>. Upon a <strong>third</strong> violation, your Midterm Control 2 session will be permanently locked.`;
                 document.getElementById('anticheat-warning-modal').classList.remove('hidden');
 
             } else if (cheatStrikes === 2) {
@@ -547,10 +557,10 @@
                 document.getElementById('ac-modal-counter').textContent = "Критическое предупреждение №2 / Critical Warning #2";
                 document.getElementById('ac-modal-body-ru').innerHTML =
                     `<strong>Повторное нарушение:</strong> ${reasonRu}.<br><br>` +
-                    `В соответствии с регламентом РК 2 <strong>все ваши текстовые поля были очищены (аннулированы)</strong>. Следующая (3-я) попытка приведёт к полной блокировке экзамена!`;
+                    `В соответствии с регламентом РК 2 <strong>все ваши текстовые поля были очищены (аннулированы)</strong>. Следующая (3-я) попытка приведёт к полной блокировке Рубежного контроля 2!`;
                 document.getElementById('ac-modal-body-en').innerHTML =
                     `<strong>Repeated violation:</strong> ${reasonEn}.<br><br>` +
-                    `Per Midterm Control 2 rules, <strong>all your written text has been erased (voided)</strong>. One more violation (3rd) will permanently lock your exam session!`;
+                    `Per Midterm Control 2 rules, <strong>all your written text has been erased (voided)</strong>. One more violation (3rd) will permanently lock your Midterm Control 2 session!`;
                 document.getElementById('anticheat-warning-modal').classList.remove('hidden');
 
             } else if (cheatStrikes >= 3) {
@@ -570,18 +580,18 @@
                         student: studentName,
                         analytics: `[БЛОКИРОВКА АНТИ-ЧИТИНГ 3/3] Причина: ${reasonRu}`,
                         calculation: "0",
-                        report: `[ЭКЗАМЕН ЗАБЛОКИРОВАН СИСТЕМОЙ АНТИ-ЧИТИНГА ПОСЛЕ 3 НАРУШЕНИЙ]`,
+                        report: `[РУБЕЖНЫЙ КОНТРОЛЬ 2 ЗАБЛОКИРОВАН СИСТЕМОЙ АНТИ-ЧИТИНГА ПОСЛЕ 3 НАРУШЕНИЙ]`,
                         switches: tabSwitches,
                         pastes: pasteEvents,
                         lang: currentLang
                     })
                 }).catch(() => {});
 
-                document.getElementById('lock-screen-title').textContent = "ЭКЗАМЕН ЗАБЛОКИРОВАН (3 / 3) / EXAM LOCKED";
+                document.getElementById('lock-screen-title').textContent = "РУБЕЖНЫЙ КОНТРОЛЬ 2 ЗАБЛОКИРОВАН (3 / 3) / MIDTERM CONTROL 2 LOCKED";
                 document.getElementById('lock-screen-reason-ru').textContent =
                     `Зафиксировано 3 нарушения академической честности (${reasonRu}). Доступ к выполнению работы прекращён, данные переданы преподавателю.`;
                 document.getElementById('lock-screen-reason-en').textContent =
-                    `3 academic integrity violations recorded (${reasonEn}). Access to the exam has been terminated and reported to the instructor.`;
+                    `3 academic integrity violations recorded (${reasonEn}). Access to Midterm Control 2 has been terminated and reported to the instructor.`;
                 document.getElementById('exam-lock-screen').classList.remove('hidden');
             }
         }
@@ -610,8 +620,8 @@
                 if (calcEl && calcEl.contains(activeEl)) return;
 
                 registerCheatAttempt(
-                    "Выход из окна экзамена / открытие стороннего приложения",
-                    "Leaving the exam window / opening an external application",
+                    "Выход из окна Рубежного контроля 2 / открытие стороннего приложения",
+                    "Leaving the Midterm Control 2 window / opening an external application",
                     "switch"
                 );
             }, 150);
