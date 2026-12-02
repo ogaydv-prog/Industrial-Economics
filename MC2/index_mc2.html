@@ -175,6 +175,11 @@
                     <label id="ui-label-student" class="block text-[11px] font-bold text-slate-400 uppercase mb-1">ФИО Студента</label>
                     <select id="student-select" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white outline-none focus:border-cyan-500">
                         <option id="ui-select-placeholder" value="-1">-- Выберите из списка группы --</option>
+                        <option value="0">1. Кривенко Ника Витальевна</option>
+                        <option value="1">2. Қабдолда Камилла Болатқызы</option>
+                        <option value="2">3. Макульбекова Жасмин</option>
+                        <option value="3">4. Махсед Дәулет Махмудович</option>
+                        <option value="4">5. Тян Кирилл Михайлович</option>
                     </select>
                 </div>
                 <div>
@@ -285,6 +290,14 @@
     <script src="grading_ai_engine.js"></script>
 
     <script>
+        const FALLBACK_STUDENTS = [
+            "Кривенко Ника Витальевна",
+            "Қабдолда Камилла Болатқызы",
+            "Макульбекова Жасмин",
+            "Махсед Дәулет Махмудович",
+            "Тян Кирилл Михайлович"
+        ];
+
         let currentStudentIdx = -1;
         let currentLang = 'ru';
         let examActive = false;
@@ -388,15 +401,6 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            const sel = document.getElementById('student-select');
-            if (sel && typeof STUDENTS_LIST !== 'undefined') {
-                STUDENTS_LIST.forEach((name, idx) => {
-                    const opt = document.createElement('option');
-                    opt.value = idx;
-                    opt.textContent = `${idx + 1}. ${name}`;
-                    sel.appendChild(opt);
-                });
-            }
             applyShellLanguage(currentLang);
             initDraggableCalculator();
         });
@@ -417,12 +421,13 @@
             const codeInput = document.getElementById('access-code-input');
             const idx = parseInt(sel.value, 10);
             const code = (codeInput.value || '').trim().toUpperCase();
+            const validCode = typeof ACCESS_CODE !== 'undefined' ? ACCESS_CODE : "IEBA3MC2";
 
             if (isNaN(idx) || idx < 0) {
                 notify(currentLang === 'en' ? "Select your full name from the roster!" : "Выберите ваше ФИО из списка!", true);
                 return;
             }
-            if (code !== ACCESS_CODE) {
+            if (code !== validCode) {
                 notify(currentLang === 'en' ? "Invalid Midterm Control 2 Access Code!" : "Неверный код доступа РК 2!", true);
                 return;
             }
@@ -432,7 +437,9 @@
             document.getElementById('auth-section').classList.add('hidden');
             document.getElementById('exam-workspace').classList.remove('hidden');
 
-            renderCaseAirAstana(currentStudentIdx, currentLang);
+            if (typeof renderCaseAirAstana === 'function') {
+                renderCaseAirAstana(currentStudentIdx, currentLang);
+            }
             start75MinuteTimer();
             notify(currentLang === 'en' ? "Midterm Control 2 started! You have 75 minutes." : "Рубежный контроль 2 начат! У вас 75 минут.");
         }
@@ -444,7 +451,7 @@
             if (currentStudentIdx >= 0 && !examLocked) {
                 if (typeof updateCaseLanguageOnly === 'function') {
                     updateCaseLanguageOnly(currentStudentIdx, currentLang);
-                } else {
+                } else if (typeof renderCaseAirAstana === 'function') {
                     renderCaseAirAstana(currentStudentIdx, currentLang);
                 }
             }
@@ -495,7 +502,7 @@
 
         function handleTimeExpired() {
             if (examLocked) return;
-            compileFinalToken();
+            if (typeof compileFinalToken === 'function') compileFinalToken();
             examLocked = true;
             examActive = false;
 
@@ -569,23 +576,29 @@
                 if (timerInterval) clearInterval(timerInterval);
                 document.getElementById('anticheat-warning-modal').classList.add('hidden');
 
-                const studentName = STUDENTS_LIST[currentStudentIdx] || "Unknown";
-                fetch(GOOGLE_SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({
-                        action: 'submit',
-                        code: ACCESS_CODE,
-                        student: studentName,
-                        analytics: `[БЛОКИРОВКА АНТИ-ЧИТИНГ 3/3] Причина: ${reasonRu}`,
-                        calculation: "0",
-                        report: `[РУБЕЖНЫЙ КОНТРОЛЬ 2 ЗАБЛОКИРОВАН СИСТЕМОЙ АНТИ-ЧИТИНГА ПОСЛЕ 3 НАРУШЕНИЙ]`,
-                        switches: tabSwitches,
-                        pastes: pasteEvents,
-                        lang: currentLang
-                    })
-                }).catch(() => {});
+                const list = typeof STUDENTS_LIST !== 'undefined' ? STUDENTS_LIST : FALLBACK_STUDENTS;
+                const studentName = list[currentStudentIdx] || "Unknown";
+                const scriptUrl = typeof GOOGLE_SCRIPT_URL !== 'undefined' ? GOOGLE_SCRIPT_URL : '';
+                const validCode = typeof ACCESS_CODE !== 'undefined' ? ACCESS_CODE : "IEBA3MC2";
+
+                if (scriptUrl) {
+                    fetch(scriptUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'submit',
+                            code: validCode,
+                            student: studentName,
+                            analytics: `[БЛОКИРОВКА АНТИ-ЧИТИНГ 3/3] Причина: ${reasonRu}`,
+                            calculation: "0",
+                            report: `[РУБЕЖНЫЙ КОНТРОЛЬ 2 ЗАБЛОКИРОВАН СИСТЕМОЙ АНТИ-ЧИТИНГА ПОСЛЕ 3 НАРУШЕНИЙ]`,
+                            switches: tabSwitches,
+                            pastes: pasteEvents,
+                            lang: currentLang
+                        })
+                    }).catch(() => {});
+                }
 
                 document.getElementById('lock-screen-title').textContent = "РУБЕЖНЫЙ КОНТРОЛЬ 2 ЗАБЛОКИРОВАН (3 / 3) / MIDTERM CONTROL 2 LOCKED";
                 document.getElementById('lock-screen-reason-ru').textContent =
