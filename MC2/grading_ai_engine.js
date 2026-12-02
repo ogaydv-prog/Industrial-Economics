@@ -18,7 +18,7 @@ const ANSWER_KEY = {
     },
     "Қабдолда Камилла Болатқызы": {
         variant: "Вариант 2: Спред RASK–CASK и шок двигателей Pratt & Whitney",
-        expected: 1185,
+        expected: 1325,
         tolerance: 0.05,
         unit: "$ млн (ожидаемая выручка TR)",
         keywordsAnalytics: ["7.45", "7.15", "7.30", "7.01", "0.30", "0.29", "pratt", "whitney", "pw1100g", "21.1", "2.7", "19.8", "международн", "rpk"],
@@ -26,7 +26,7 @@ const ANSWER_KEY = {
     },
     "Макульбекова Жасмин": {
         variant: "Вариант 3: Ценовая эластичность спроса и точка безубыточности (BEP)",
-        expected: 82.9,
+        expected: 84.6,
         tolerance: 0.05,
         unit: "% (BEP Load Factor)",
         keywordsAnalytics: ["82.7", "82.0", "82.2", "83.6", "rpk", "ask", "yield", "демпинг", "delta", "united", "american", "загрузк", "12.8"],
@@ -34,11 +34,11 @@ const ANSWER_KEY = {
     },
     "Махсед Дәулет Махмудович": {
         variant: "Вариант 4: Операционный рычаг, леверидж и шок издержек CASK",
-        expected: 27,
+        expected: -13.8,
         tolerance: 0.05,
-        unit: "$ млн (прибыль TR − TC)",
+        unit: "$ млн (прибыль / убыток TR − TC)",
         keywordsAnalytics: ["1.9", "1.8", "4.9", "2.4", "2.2", "247.3", "321.2", "19.1", "22.1", "леверидж", "долг", "ebitdar", "american", "delta"],
-        keywordsReport: ["симулятор", "cask", "шок", "прибыл", "маржа", "переменн", "рычаг", "издержк", "топлив", "загрузк", "хедж", "устойчив"]
+        keywordsReport: ["симулятор", "cask", "шок", "прибыл", "убыт", "маржа", "переменн", "рычаг", "издержк", "топлив", "загрузк", "хедж", "устойчив"]
     },
     "Тян Кирилл Михайлович": {
         variant: "Вариант 5: Эффект масштаба, флот и бенчмарк с US Big 3",
@@ -55,7 +55,6 @@ function countWords(text) {
     return text.trim().split(/\s+/).filter(Boolean).length;
 }
 
-// Идентичный Apps Script детектор ИИ-генерации
 function detectAIGeneration(text, keywords) {
     if (!text) return { isAI: false, reason: "", riskPercent: 0 };
     const lower = text.toLowerCase();
@@ -128,6 +127,8 @@ function evaluateTextQuality(text, minWords, keywords) {
 // ==========================================
 // 1. TOKEN COMPILATION & APPS SCRIPT SUBMISSION
 // ==========================================
+let isExamSubmitted = false;
+
 function compileFinalToken() {
     if (typeof currentStudentIdx === 'undefined' || currentStudentIdx === -1) {
         notify("Please select your name first!", true);
@@ -149,7 +150,12 @@ function compileFinalToken() {
 
     const analyticsWords = countWords(analyticsText);
     const reportWords = countWords(briefText);
-    const calcRaw = calcInputRaw.replace(",", ".").replace(/[^0-9.\-]/g, "");
+
+    // Нормализация пробелов, запятых и unicode-минусов (−, –, —) в стандартный '-'
+    const calcRaw = calcInputRaw
+        .replace(/[\u2212\u2013\u2014]/g, "-")
+        .replace(",", ".")
+        .replace(/[^0-9.\-]/g, "");
     const calcVal = parseFloat(calcRaw);
 
     // 1. Проверка расчёта (±5%)
@@ -159,9 +165,9 @@ function compileFinalToken() {
         const diffRatio = Math.abs(calcVal - key.expected) / Math.abs(key.expected);
         if (diffRatio <= key.tolerance) {
             calcPassed = true;
-            calcStatus = "Верно (откл. " + (diffRatio * 100).toFixed(1) + "%)";
+            calcStatus = "Верно (введено: " + calcVal + ", откл. " + (diffRatio * 100).toFixed(1) + "%)";
         } else {
-            calcStatus = "Ошибка: вне ±5% (откл. " + (diffRatio * 100).toFixed(1) + "%)";
+            calcStatus = "Ошибка: вне ±5% (введено: " + calcVal + ", эталон: " + key.expected + ")";
         }
     }
 
@@ -199,10 +205,12 @@ function compileFinalToken() {
     }
 
     if (analyticsWords < 70 || reportWords < 100) {
-        statusNote += " [Внимание: недобор слов: " + analyticsWords + "/70 и " + reportWords + "/100]";
+        statusNote += " [Недобор слов: " + analyticsWords + "/70 и " + reportWords + "/100]";
     }
 
     const aiRiskPercent = Math.max(aiCheck1.riskPercent, aiCheck2.riskPercent);
+    const switchesCount = typeof tabSwitches !== 'undefined' ? tabSwitches : 0;
+    const pastesCount = typeof pasteEvents !== 'undefined' ? pasteEvents : 0;
 
     const payload = {
         v: 2,
@@ -217,6 +225,8 @@ function compileFinalToken() {
         brief: briefText,
         sim: simState,
         aiRisk: aiRiskPercent,
+        switches: switchesCount,
+        pastes: pastesCount,
         ts: new Date().toISOString()
     };
 
@@ -231,23 +241,30 @@ function compileFinalToken() {
     document.getElementById('p-time').innerText = new Date().toLocaleTimeString();
     document.getElementById('p-token').innerText = encodedToken;
 
-    // Transmit exact JSON payload expected by your Google Apps Script doPost(e)
-    fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-            action: 'submit',
-            code: ACCESS_CODE,
-            student: studentName,
-            analytics: analyticsText,
-            calculation: calcInputRaw,
-            report: briefText,
-            lang: typeof currentLang !== 'undefined' ? currentLang : 'ru'
-        })
-    }).catch(err => console.warn("Gradebook transmission note:", err));
+    // Отправка в Google Apps Script (защита от повторного спама)
+    if (!isExamSubmitted) {
+        isExamSubmitted = true;
+        fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+                action: 'submit',
+                code: ACCESS_CODE,
+                student: studentName,
+                analytics: analyticsText,
+                calculation: calcInputRaw,
+                report: briefText,
+                switches: switchesCount,
+                pastes: pastesCount,
+                lang: typeof currentLang !== 'undefined' ? currentLang : 'ru'
+            })
+        }).catch(err => console.warn("Gradebook transmission note:", err));
 
-    notify("Ответы отправлены в ведомость РК 2 и сформирован токен!");
+        notify("Ответы отправлены в ведомость РК 2 и сформирован токен!");
+    } else {
+        notify("Токен обновлён (повторная отправка в таблицу заблокирована).");
+    }
 }
 
 // ==========================================
@@ -296,7 +313,8 @@ function decryptAndScoreToken() {
         const detailsBox = document.getElementById('ai-analysis-details');
         detailsBox.innerHTML =
             `<div>• Вердикт ведомости: <span class="text-white font-bold">${data.statusNote || aiDetails}</span></div>` +
-            `<div class="text-indigo-300 pt-1">Симулятор (снимок при отправке): Yield=${data.sim?.yieldVal || 'N/A'}, CASK=${data.sim?.caskVal || 'N/A'}, TR=${data.sim?.trRes || 'N/A'}</div>`;
+            `<div class="text-amber-300 pt-1">• Анти-читинг: переключений вкладок = ${data.switches ?? 0}, вставок (Paste) = ${data.pastes ?? 0}</div>` +
+            `<div class="text-indigo-300 pt-1">• Симулятор (снимок при отправке): Yield=${data.sim?.yieldVal || 'N/A'}, CASK=${data.sim?.caskVal || 'N/A'}, TR=${data.sim?.trRes || 'N/A'}, Profit=${data.sim?.profitRes || 'N/A'}</div>`;
 
         notify("Токен студента расшифрован и сверен по ключам РК 2!");
     } catch (e) {
