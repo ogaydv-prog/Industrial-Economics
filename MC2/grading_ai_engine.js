@@ -14,22 +14,22 @@ const ANSWER_KEY = {
         tolerance: 0.05,
         unit: "пунктов HHI",
         keywordsAnalytics: ["66", "25", "9", "2982", "2080", "flyarystan", "концентрац", "монопол", "hhi", "cr3", "маршрут", "лондон", "астана"],
-        keywordsReport: ["симулятор", "yield", "cask", "эластичн", "загрузк", "lf", "выручк", "тариф", "спрос", "маржа", "безубыточн", "bep"]
+        keywordsReport: ["симулятор", "yield", "cask", "эластичн", "загрузк", "lf", "выручк", "тариф", "спрос", "маржа", "безубыточн", "bep", "дифференциац", "fsc", "lcc"]
     },
     "Қабдолда Камилла Болатқызы": {
-        variant: "Вариант 2: Спред RASK–CASK и шок двигателей Pratt & Whitney",
-        expected: 1325,
+        variant: "Вариант 2: Эффект масштаба, флот и бенчмарк с US Big 3",
+        expected: 162.8,
         tolerance: 0.05,
-        unit: "$ млн (ожидаемая выручка TR)",
-        keywordsAnalytics: ["7.45", "7.15", "7.30", "7.01", "0.30", "0.29", "pratt", "whitney", "pw1100g", "21.1", "2.7", "19.8", "международн", "rpk"],
-        keywordsReport: ["симулятор", "cask", "yield", "спред", "выручк", "убыт", "безубыточн", "bep", "запас", "ebitdar", "флот", "издержк"]
+        unit: "$ млн (операционная прибыль TR − TC)",
+        keywordsAnalytics: ["62", "992", "1056", "1009", "16", "17", "58.3", "59.1", "59.07", "54.6", "1.454", "delta", "united", "american", "масштаб", "флот", "cask", "6.20"],
+        keywordsReport: ["симулятор", "fsc", "lcc", "flyarystan", "флот", "84", "2029", "cask", "маржа", "маржинальност", "масштаб", "двухбрендов", "дифференциац"]
     },
     "Макульбекова Жасмин": {
         variant: "Вариант 3: Ценовая эластичность спроса и точка безубыточности (BEP)",
         expected: 84.6,
         tolerance: 0.05,
         unit: "% (BEP Load Factor)",
-        keywordsAnalytics: ["82.7", "82.0", "82.2", "83.6", "rpk", "ask", "yield", "демпинг", "delta", "united", "american", "загрузк", "12.8"],
+        keywordsAnalytics: ["82.7", "82.0", "82.2", "83.6", "rpk", "ask", "yield", "демпинг", "delta", "united", "american", "загрузк", "plf"],
         keywordsReport: ["симулятор", "эластичн", "bep", "безубыточн", "порог", "запас", "тариф", "yield", "загрузк", "переменн", "постоянн", "издержк"]
     },
     "Махсед Дәулет Махмудович": {
@@ -37,16 +37,16 @@ const ANSWER_KEY = {
         expected: -13.8,
         tolerance: 0.05,
         unit: "$ млн (прибыль / убыток TR − TC)",
-        keywordsAnalytics: ["1.9", "1.8", "4.9", "2.4", "2.2", "247.3", "321.2", "19.1", "22.1", "леверидж", "долг", "ebitdar", "american", "delta"],
-        keywordsReport: ["симулятор", "cask", "шок", "прибыл", "убыт", "маржа", "переменн", "рычаг", "издержк", "топлив", "загрузк", "хедж", "устойчив"]
+        keywordsAnalytics: ["1.9", "1.8", "4.9", "2.4", "2.2", "247.3", "321.2", "19.1", "22.1", "леверидж", "долг", "ebitdar", "american", "delta", "30.7"],
+        keywordsReport: ["симулятор", "cask", "шок", "прибыл", "убыт", "маржа", "переменн", "постоянн", "рычаг", "издержк", "топлив", "загрузк", "хедж", "устойчив"]
     },
     "Тян Кирилл Михайлович": {
-        variant: "Вариант 5: Эффект масштаба, флот и бенчмарк с US Big 3",
-        expected: 23.5,
+        variant: "Вариант 5: Спред RASK–CASK и шок двигателей Pratt & Whitney",
+        expected: 1325,
         tolerance: 0.05,
-        unit: "$ млн выручки на 1 ВС",
-        keywordsAnalytics: ["62", "992", "1056", "1009", "16", "17", "58.3", "59.07", "54.6", "1.454", "delta", "united", "american", "масштаб", "флот"],
-        keywordsReport: ["симулятор", "удельн", "выручк", "масштаб", "ask", "rask", "cask", "yield", "хаб", "amex", "лояльност", "эффективн"]
+        unit: "$ млн (ожидаемая выручка TR)",
+        keywordsAnalytics: ["7.45", "7.15", "7.30", "7.01", "0.30", "0.29", "pratt", "whitney", "pw1100g", "21.1", "2.7", "19.8", "международн", "rpk", "спред"],
+        keywordsReport: ["симулятор", "ask", "международн", "12.8", "ebitdar", "безубыточн", "bep", "cask", "флот", "издержк", "просто", "выручк"]
     }
 };
 
@@ -151,7 +151,6 @@ function compileFinalToken() {
     const analyticsWords = countWords(analyticsText);
     const reportWords = countWords(briefText);
 
-    // Нормализация пробелов, запятых и unicode-минусов (−, –, —) в стандартный '-'
     const calcRaw = calcInputRaw
         .replace(/[\u2212\u2013\u2014]/g, "-")
         .replace(",", ".")
@@ -252,6 +251,11 @@ function compileFinalToken() {
                 action: 'submit',
                 code: ACCESS_CODE,
                 student: studentName,
+                variant: key.variant,
+                score: score,
+                statusNote: statusNote,
+                calcStatus: calcStatus,
+                aiRisk: aiRiskPercent,
                 analytics: analyticsText,
                 calculation: calcInputRaw,
                 report: briefText,
