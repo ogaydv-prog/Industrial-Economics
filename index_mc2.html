@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industrial Economics • Midterm Control 2 • AlmaU SDTE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            background-color: #090d16;
+            color: #e2e8f0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        textarea, input {
+            user-select: text !important;
+            -webkit-user-select: text !important;
+        }
+        .card {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 1rem;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #090d16; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+        /* Плавающий калькулятор без затемнения */
+        #floating-calc {
+            position: fixed;
+            top: 84px;
+            right: 24px;
+            width: 280px;
+            z-index: 9990;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
+            border: 1px solid #38bdf8;
+            background: rgba(15, 23, 42, 0.97);
+            backdrop-filter: blur(10px);
+        }
+        #calc-drag-header {
+            cursor: move;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-16">
+
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ: ТАЙМЕР 75 МИН, КАЛЬКУЛЯТОР, СЧЁТЧИК АНТИ-ЧИТИНГА, ЯЗЫК -->
+    <header class="sticky top-0 z-50 bg-slate-950/95 backdrop-blur border-b border-slate-800 px-4 py-3">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-indigo-600/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400 font-black">
+                    IE
+                </div>
+                <div>
+                    <h1 class="text-sm font-bold text-white tracking-wide">
+                        AlmaU • ШЦТиЭ • Industrial Economics (РК 2)
+                    </h1>
+                    <p class="text-[11px] text-slate-400">Air Astana Group vs US Majors • Anti-Cheat Protected</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 flex-wrap">
+                <!-- Индикатор нарушений -->
+                <div id="anticheat-badge" class="px-3 py-1.5 rounded-xl bg-emerald-950/70 border border-emerald-700/50 text-emerald-300 text-xs font-bold flex items-center gap-1.5">
+                    <i class="fas fa-shield-halved"></i>
+                    <span id="ac-status-text">Защита: 0 / 3</span>
+                </div>
+
+                <!-- Таймер 75:00 -->
+                <div id="exam-timer-box" class="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-cyan-300 font-mono text-sm font-black flex items-center gap-2">
+                    <i class="fas fa-clock text-cyan-400"></i>
+                    <span id="exam-timer-display">75:00</span>
+                </div>
+
+                <!-- Кнопка плавающего калькулятора -->
+                <button type="button" onclick="toggleFloatingCalculator()"
+                    class="px-3.5 py-1.5 rounded-xl bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/40 text-sky-300 text-xs font-bold flex items-center gap-1.5 transition">
+                    <i class="fas fa-calculator"></i>
+                    <span>Калькулятор</span>
+                </button>
+
+                <!-- Переключатель языка -->
+                <button type="button" onclick="toggleLanguage()"
+                    class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition">
+                    <span id="lang-btn-label">RU / EN</span>
+                </button>
+
+                <!-- Кнопка панели преподавателя -->
+                <button type="button" onclick="toggleProfessorPanel()"
+                    class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-500 hover:text-slate-300 text-xs transition"
+                    title="Панель преподавателя">
+                    <i class="fas fa-key"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ПЛАВАЮЩИЙ КАЛЬКУЛЯТОР (БЕЗ ЗАТЕМНЕНИЯ, СВОБОДНО ПЕРЕМЕЩАЕТСЯ, НЕ ТРИГГЕРИТ АНТИ-ЧИТИНГ) -->
+    <div id="floating-calc" class="hidden rounded-2xl overflow-hidden">
+        <div id="calc-drag-header" class="bg-slate-900 px-3.5 py-2 border-b border-slate-800 flex items-center justify-between select-none">
+            <span class="text-xs font-bold text-sky-300 flex items-center gap-1.5">
+                <i class="fas fa-grip-vertical text-slate-500"></i> Калькулятор / Calc
+            </span>
+            <button type="button" onclick="toggleFloatingCalculator()" class="text-slate-400 hover:text-white text-xs px-1">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="p-3 space-y-2.5">
+            <input type="text" id="calc-display" readonly value="0"
+                class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-right font-mono text-lg font-bold text-white outline-none">
+            <div class="grid grid-cols-4 gap-1.5 font-mono text-xs font-bold">
+                <button type="button" onclick="calcClear()" class="p-2 rounded-lg bg-rose-950/70 hover:bg-rose-900 text-rose-300 border border-rose-800/50">C</button>
+                <button type="button" onclick="calcBackspace()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300">⌫</button>
+                <button type="button" onclick="calcSquare()" class="p-2 rounded-lg bg-indigo-950/80 hover:bg-indigo-900 text-indigo-300 border border-indigo-800/50" title="Возвести в квадрат (для HHI)">x²</button>
+                <button type="button" onclick="calcAppend('/')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300">÷</button>
+
+                <button type="button" onclick="calcAppend('7')" class="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white">7</button>
+                <button type="button" onclick="calcAppend('8')" class="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white">8</button>
+                <button type="button" onclick="calcAppend('9')" class="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white">9</button>
+                <button type="button" onclick="calcAppend('*')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300">×</button>
+
+                <button type="button" onclick="calcAppend('4')" class="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white">4</button>
+                <button type="button" onclick="calcAppend('5')" class="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white">5</button>
+                <button type="button" onclick="calcAppend('6')" class="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white">6</button>
+                <button type="button" onclick="calcAppend('-')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300">−</button>
+
+                <button type="button" onclick="calcAppend('1')" class="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white">1</button>
+                <button type="button" onclick="calcAppend('2')" class="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white">2</button>
+                <button type="button" onclick="calcAppend('3')" class="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white">3</button>
+                <button type="button" onclick="calcAppend('+')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300">+</button>
+
+                <button type="button" onclick="calcAppend('0')" class="col-span-2 p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white">0</button>
+                <button type="button" onclick="calcAppend('.')" class="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white">.</button>
+                <button type="button" onclick="calcEvaluate()" class="p-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-black">=</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- УВЕДОМЛЕНИЯ -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-[9995] hidden max-w-md px-4 py-3 rounded-xl shadow-2xl text-xs font-bold border"></div>
+
+    <!-- ОСНОВНОЙ КОНТЕЙНЕР -->
+    <main class="max-w-7xl mx-auto px-4 pt-6 space-y-6">
+
+        <!-- БЛОК АВТОРИЗАЦИИ И ВЫБОРА СТУДЕНТА -->
+        <section id="auth-section" class="card p-6 border-t-4 border-cyan-500 space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-lg font-bold text-white">Допуск к Рубежному Контролю 2 / Midterm Control 2 Access</h2>
+                    <p class="text-xs text-slate-400 mt-1">
+                        Выберите ФИО и введите код доступа. После входа запустится таймер 75:00 и режим анти-читинга.
+                    </p>
+                </div>
+                <div class="text-[11px] text-amber-300 bg-amber-950/40 border border-amber-800/50 px-3 py-2 rounded-xl">
+                    <i class="fas fa-triangle-exclamation mr-1"></i>
+                    Запрещено переключать вкладки и использовать Copy/Paste (3 попытки = блокировка).
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">ФИО Студента / Student Name</label>
+                    <select id="student-select" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white outline-none focus:border-cyan-500">
+                        <option value="-1">-- Выберите из списка группы --</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Код доступа / Access Code</label>
+                    <input type="password" id="access-code-input" placeholder="Введите код РК 2"
+                        class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs font-mono text-white outline-none focus:border-cyan-500">
+                </div>
+                <div class="flex items-end">
+                    <button type="button" onclick="startExamSession()"
+                        class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs py-3.5 px-4 rounded-xl transition shadow-lg shadow-indigo-950">
+                        <i class="fas fa-play mr-1.5"></i> Начать экзамен (75 мин)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- РАБОЧАЯ ОБЛАСТЬ КЕЙСА -->
+        <div id="exam-workspace" class="hidden space-y-6">
+            <div id="case-container"></div>
+
+            <!-- КНОПКА ОТПРАВКИ ВЕДОМОСТИ -->
+            <div class="card p-6 flex flex-col sm:flex-row items-center justify-between gap-4 border-t-4 border-emerald-500">
+                <div class="text-xs text-slate-300">
+                    <strong class="text-white">Завершение работы:</strong> перед отправкой проверьте объём текста (≥70 и ≥100 слов) и число в Части 2.
+                </div>
+                <button type="button" id="submit-exam-btn" onclick="compileFinalToken()"
+                    class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider transition shadow-lg">
+                    <i class="fas fa-paper-plane mr-2"></i> Отправить в ведомость РК 2
+                </button>
+            </div>
+
+            <!-- РЕЗЕРВНЫЙ ПАСПОРТ ТОКЕНА -->
+            <div id="passport-block" class="hidden card p-5 border border-indigo-500/40 space-y-3">
+                <div class="flex flex-wrap justify-between items-center gap-2 text-xs">
+                    <span class="font-bold text-emerald-400"><i class="fas fa-check-circle mr-1"></i> Ответы отправлены в Google Таблицу!</span>
+                    <span class="text-slate-400">Студент: <strong id="p-student" class="text-white"></strong> | Вариант: <strong id="p-variant" class="text-indigo-300"></strong> | Время: <span id="p-time"></span></span>
+                </div>
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                    <div class="text-[10px] text-slate-500 uppercase mb-1">Резервный крипто-токен (на случай сбоя сети):</div>
+                    <div id="p-token" class="font-mono text-[11px] text-cyan-300 break-all select-all"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- СКРЫТАЯ ПАНЕЛЬ ПРЕПОДАВАТЕЛЯ ДЛЯ РАСШИФРОВКИ ТОКЕНОВ -->
+        <section id="professor-panel" class="hidden card p-6 border-t-4 border-amber-500 space-y-4">
+            <h3 class="text-sm font-bold text-amber-300 uppercase"><i class="fas fa-user-shield mr-1.5"></i> Аудит резервного токена студента</h3>
+            <div class="flex gap-3">
+                <input type="text" id="prof-token-input" placeholder="Вставьте токен IEMC2-..."
+                    class="flex-1 bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs font-mono text-white outline-none">
+                <button type="button" onclick="decryptAndScoreToken()"
+                    class="px-5 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold">
+                    Расшифровать
+                </button>
+            </div>
+            <div id="grade-panel-output" class="hidden bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div><strong id="dec-student" class="text-white"></strong> (<span id="dec-variant" class="text-indigo-400"></span>)</div>
+                    <div class="flex items-center gap-2">
+                        <span id="dec-score" class="px-2.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-bold"></span>
+                        <span id="ai-score-badge"></span>
+                    </div>
+                </div>
+                <div class="text-amber-300">Расчёт: <span id="dec-calc" class="font-mono"></span></div>
+                <div id="ai-analysis-details" class="text-slate-300 space-y-1"></div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+                    <div class="bg-slate-900 p-3 rounded-lg"><div class="text-[10px] text-slate-500 mb-1">Часть 1:</div><div id="dec-analytics" class="text-slate-200 whitespace-pre-wrap"></div></div>
+                    <div class="bg-slate-900 p-3 rounded-lg"><div class="text-[10px] text-slate-500 mb-1">Часть 3:</div><div id="dec-brief" class="text-slate-200 whitespace-pre-wrap"></div></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- МОДАЛЬНОЕ ОКНО ПРЕДУПРЕЖДЕНИЯ АНТИ-ЧИТИНГА (1-й И 2-й РАЗ, RU/EN) -->
+    <div id="anticheat-warning-modal" class="fixed inset-0 z-[9998] hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="max-w-lg w-full bg-slate-900 border-2 border-amber-500 rounded-2xl p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center gap-3 text-amber-400">
+                <i class="fas fa-exclamation-triangle text-3xl"></i>
+                <div>
+                    <h3 id="ac-modal-title" class="text-base font-black uppercase">ПРЕДУПРЕЖДЕНИЕ / WARNING</h3>
+                    <p id="ac-modal-counter" class="text-xs font-mono text-amber-300">Нарушение 1 из 3 / Violation 1 of 3</p>
+                </div>
+            </div>
+            <div id="ac-modal-body-ru" class="text-xs text-slate-200 leading-relaxed bg-slate-950 p-3.5 rounded-xl border border-slate-800"></div>
+            <div id="ac-modal-body-en" class="text-xs text-slate-300 leading-relaxed bg-slate-950 p-3.5 rounded-xl border border-slate-800"></div>
+            <button type="button" onclick="closeAntiCheatWarning()"
+                class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs uppercase tracking-wider">
+                Я понял(а), вернуться к экзамену / I Understand, Return to Exam
+            </button>
+        </div>
+    </div>
+
+    <!-- ЭКРАН ПОЛНОЙ БЛОКИРОВКИ (3-е НАРУШЕНИЕ ИЛИ ИСТЕЧЕНИЕ 75 МИНУТ) -->
+    <div id="exam-lock-screen" class="fixed inset-0 z-[9999] hidden bg-rose-950/95 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="max-w-xl w-full bg-slate-950 border-2 border-rose-500 rounded-2xl p-8 text-center space-y-4 shadow-2xl">
+            <i class="fas fa-ban text-5xl text-rose-500"></i>
+            <h2 id="lock-screen-title" class="text-xl font-black text-white uppercase">ЭКЗАМЕН ЗАБЛОКИРОВАН / EXAM LOCKED</h2>
+            <p id="lock-screen-reason-ru" class="text-sm text-rose-200 leading-relaxed"></p>
+            <p id="lock-screen-reason-en" class="text-xs text-slate-400 leading-relaxed"></p>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs font-mono text-slate-300">
+                Статус зафиксирован и передан преподавателю / Incident logged & transmitted to instructor.
+            </div>
+        </div>
+    </div>
+
+    <script src="case_airastana.js"></script>
+    <script src="grading_ai_engine.js"></script>
+
+    <script>
+        let currentStudentIdx = -1;
+        let currentLang = 'ru';
+        let examActive = false;
+        let examLocked = false;
+        let cheatStrikes = 0;
+        let lastStrikeTimestamp = 0;
+        let timerInterval = null;
+        let remainingSeconds = 75 * 60; // 75 минут
+        let interactingWithAllowedWidget = false;
+
+        // Заполнение списка студентов при загрузке
+        window.addEventListener('DOMContentLoaded', () => {
+            const sel = document.getElementById('student-select');
+            if (sel && typeof STUDENTS_LIST !== 'undefined') {
+                STUDENTS_LIST.forEach((name, idx) => {
+                    const opt = document.createElement('option');
+                    opt.value = idx;
+                    opt.textContent = `${idx + 1}. ${name}`;
+                    sel.appendChild(opt);
+                });
+            }
+            initDraggableCalculator();
+        });
+
+        function notify(msg, isError = false) {
+            const box = document.getElementById('toast-box');
+            if (!box) return;
+            box.textContent = msg;
+            box.className = isError
+                ? 'fixed bottom-5 right-5 z-[9995] max-w-md px-4 py-3 rounded-xl shadow-2xl text-xs font-bold border bg-rose-950 border-rose-500 text-rose-200'
+                : 'fixed bottom-5 right-5 z-[9995] max-w-md px-4 py-3 rounded-xl shadow-2xl text-xs font-bold border bg-emerald-950 border-emerald-500 text-emerald-200';
+            box.classList.remove('hidden');
+            setTimeout(() => box.classList.add('hidden'), 4500);
+        }
+
+        // Запуск экзамена: проверка кода, старт 75-минутного таймера и анти-читинга
+        function startExamSession() {
+            const sel = document.getElementById('student-select');
+            const codeInput = document.getElementById('access-code-input');
+            const idx = parseInt(sel.value, 10);
+            const code = (codeInput.value || '').trim().toUpperCase();
+
+            if (isNaN(idx) || idx < 0) {
+                notify("Выберите ваше ФИО из списка! / Select your name!", true);
+                return;
+            }
+            if (code !== ACCESS_CODE) {
+                notify("Неверный код доступа РК 2! / Invalid Access Code!", true);
+                return;
+            }
+
+            currentStudentIdx = idx;
+            examActive = true;
+            document.getElementById('auth-section').classList.add('hidden');
+            document.getElementById('exam-workspace').classList.remove('hidden');
+
+            renderCaseAirAstana(currentStudentIdx, currentLang);
+            start75MinuteTimer();
+            notify("Экзамен начат! У вас 75 минут. / Exam started! You have 75 minutes.");
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ru' ? 'en' : 'ru';
+            document.getElementById('lang-btn-label').textContent = currentLang === 'ru' ? 'RU / EN' : 'EN / RU';
+            if (currentStudentIdx >= 0 && !examLocked) {
+                // Сохраняем уже введённый текст при переключении языка
+                const savedA = document.getElementById('case-analytics-essay')?.value || '';
+                const savedC = document.getElementById('case-calc-input')?.value || '';
+                const savedR = document.getElementById('case-brief-essay')?.value || '';
+
+                renderCaseAirAstana(currentStudentIdx, currentLang);
+
+                if (document.getElementById('case-analytics-essay')) document.getElementById('case-analytics-essay').value = savedA;
+                if (document.getElementById('case-calc-input')) document.getElementById('case-calc-input').value = savedC;
+                if (document.getElementById('case-brief-essay')) document.getElementById('case-brief-essay').value = savedR;
+                if (typeof updateCaseWordCounters === 'function') updateCaseWordCounters();
+            }
+        }
+
+        function toggleProfessorPanel() {
+            document.getElementById('professor-panel').classList.toggle('hidden');
+        }
+
+        // ==========================================
+        // ТАЙМЕР НА 75 МИНУТ
+        // ==========================================
+        function start75MinuteTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimerUI();
+
+            timerInterval = setInterval(() => {
+                if (examLocked) {
+                    clearInterval(timerInterval);
+                    return;
+                }
+                remainingSeconds--;
+                updateTimerUI();
+
+                if (remainingSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    handleTimeExpired();
+                }
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            const mins = Math.max(0, Math.floor(remainingSeconds / 60));
+            const secs = Math.max(0, remainingSeconds % 60);
+            const display = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            const el = document.getElementById('exam-timer-display');
+            const box = document.getElementById('exam-timer-box');
+            if (el) el.textContent = display;
+
+            if (box) {
+                if (remainingSeconds <= 180) {
+                    box.className = "px-3.5 py-1.5 rounded-xl bg-rose-950 border border-rose-500 text-rose-300 font-mono text-sm font-black flex items-center gap-2 animate-pulse";
+                } else if (remainingSeconds <= 600) {
+                    box.className = "px-3.5 py-1.5 rounded-xl bg-amber-950 border border-amber-500 text-amber-300 font-mono text-sm font-black flex items-center gap-2";
+                }
+            }
+        }
+
+        function handleTimeExpired() {
+            if (examLocked) return;
+            compileFinalToken();
+            examLocked = true;
+            examActive = false;
+
+            document.getElementById('lock-screen-title').textContent = "ВРЕМЯ ВЫШЛО (75:00) / TIME EXPIRED";
+            document.getElementById('lock-screen-reason-ru').textContent =
+                "75 минут, отведённые на Рубежный контроль 2, истекли. Ваши текущие ответы автоматически зафиксированы и отправлены в ведомость.";
+            document.getElementById('lock-screen-reason-en').textContent =
+                "The 75-minute exam time limit has expired. Your current answers have been automatically saved and submitted to the gradebook.";
+            document.getElementById('exam-lock-screen').classList.remove('hidden');
+        }
+
+        // ==========================================
+        // ТРЁХУРОВНЕВЫЙ АНТИ-ЧИТИНГ (RU / EN)
+        // ==========================================
+        function registerCheatAttempt(reasonRu, reasonEn) {
+            if (!examActive || examLocked) return;
+
+            // Защита от двойного срабатывания одного события (например blur + visibilitychange за 300мс)
+            const now = Date.now();
+            if (now - lastStrikeTimestamp < 1200) return;
+            lastStrikeTimestamp = now;
+
+            cheatStrikes++;
+            const badge = document.getElementById('anticheat-badge');
+            const badgeText = document.getElementById('ac-status-text');
+            if (badgeText) badgeText.textContent = `Нарушения: ${cheatStrikes} / 3`;
+
+            if (cheatStrikes === 1) {
+                // 1-й РАЗ: Предупреждение на русском и английском
+                if (badge) {
+                    badge.className = "px-3 py-1.5 rounded-xl bg-amber-950 border border-amber-500 text-amber-300 text-xs font-bold flex items-center gap-1.5";
+                }
+                document.getElementById('ac-modal-title').textContent = "ПЕРВОЕ ПРЕДУПРЕЖДЕНИЕ / FIRST WARNING (1 / 3)";
+                document.getElementById('ac-modal-counter').textContent = "Фиксация нарушения №1 / Violation #1 Recorded";
+                document.getElementById('ac-modal-body-ru').innerHTML =
+                    `<strong>Обнаружено нарушение:</strong> ${reasonRu}.<br><br>` +
+                    `При <strong>втором</strong> нарушении весь ваш введённый текст будет <strong>немедленно аннулирован</strong>. При <strong>третьем</strong> — экзамен будет заблокирован.`;
+                document.getElementById('ac-modal-body-en').innerHTML =
+                    `<strong>Violation detected:</strong> ${reasonEn}.<br><br>` +
+                    `Upon a <strong>second</strong> violation, all your entered text will be <strong>immediately erased</strong>. Upon a <strong>third</strong> violation, your exam will be permanently locked.`;
+                document.getElementById('anticheat-warning-modal').classList.remove('hidden');
+
+            } else if (cheatStrikes === 2) {
+                // 2-й РАЗ: Аннулирование введённого текста и предупреждение RU/EN
+                if (badge) {
+                    badge.className = "px-3 py-1.5 rounded-xl bg-rose-950 border border-rose-500 text-rose-300 text-xs font-bold flex items-center gap-1.5 animate-pulse";
+                }
+
+                // Стираем текст в полях
+                const f1 = document.getElementById('case-analytics-essay');
+                const f2 = document.getElementById('case-calc-input');
+                const f3 = document.getElementById('case-brief-essay');
+                if (f1) f1.value = '';
+                if (f2) f2.value = '';
+                if (f3) f3.value = '';
+                if (typeof updateCaseWordCounters === 'function') updateCaseWordCounters();
+
+                document.getElementById('ac-modal-title').textContent = "ВТОРОЕ НАРУШЕНИЕ: ТЕКСТ АННУЛИРОВАН / SECOND VIOLATION: TEXT ERASED (2 / 3)";
+                document.getElementById('ac-modal-counter').textContent = "Критическое предупреждение №2 / Critical Warning #2";
+                document.getElementById('ac-modal-body-ru').innerHTML =
+                    `<strong>Повторное нарушение:</strong> ${reasonRu}.<br><br>` +
+                    `В соответствии с регламентом РК 2 <strong>все ваши текстовые поля были очищены (аннулированы)</strong>. Следующая (3-я) попытка приведёт к полной блокировке экзамена!`;
+                document.getElementById('ac-modal-body-en').innerHTML =
+                    `<strong>Repeated violation:</strong> ${reasonEn}.<br><br>` +
+                    `Per Midterm Control 2 rules, <strong>all your written text has been erased (voided)</strong>. One more violation (3rd) will permanently lock your exam session!`;
+                document.getElementById('anticheat-warning-modal').classList.remove('hidden');
+
+            } else if (cheatStrikes >= 3) {
+                // 3-й РАЗ: Полная блокировка и отправка сигнала в ведомость
+                examLocked = true;
+                examActive = false;
+                if (timerInterval) clearInterval(timerInterval);
+                document.getElementById('anticheat-warning-modal').classList.add('hidden');
+
+                const studentName = STUDENTS_LIST[currentStudentIdx] || "Unknown";
+                // Отправляем в Google Apps Script отметку о блокировке за читинг
+                fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'submit',
+                        code: ACCESS_CODE,
+                        student: studentName,
+                        analytics: `[БЛОКИРОВКА АНТИ-ЧИТИНГ 3/3] Причина: ${reasonRu}`,
+                        calculation: "0",
+                        report: `[ЭКЗАМЕН ЗАБЛОКИРОВАН СИСТЕМОЙ АНТИ-ЧИТИНГА ПОСЛЕ 3 НАРУШЕНИЙ]`,
+                        lang: currentLang
+                    })
+                }).catch(() => {});
+
+                document.getElementById('lock-screen-title').textContent = "ЭКЗАМЕН ЗАБЛОКИРОВАН (3 / 3) / EXAM LOCKED";
+                document.getElementById('lock-screen-reason-ru').textContent =
+                    `Зафиксировано 3 нарушения академической честности (${reasonRu}). Доступ к выполнению работы прекращён, данные переданы преподавателю.`;
+                document.getElementById('lock-screen-reason-en').textContent =
+                    `3 academic integrity violations recorded (${reasonEn}). Access to the exam has been terminated and reported to the instructor.`;
+                document.getElementById('exam-lock-screen').classList.remove('hidden');
+            }
+        }
+
+        function closeAntiCheatWarning() {
+            document.getElementById('anticheat-warning-modal').classList.add('hidden');
+        }
+
+        // Отслеживание переключения вкладки
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && examActive && !examLocked) {
+                registerCheatAttempt(
+                    "Переключение вкладки или сворачивание окна браузера",
+                    "Switching browser tabs or minimizing the window"
+                );
+            }
+        });
+
+        // Отслеживание потери фокуса окна (не срабатывает при клике внутри iframe симулятора или калькулятора!)
+        window.addEventListener('blur', () => {
+            if (!examActive || examLocked) return;
+            setTimeout(() => {
+                const activeEl = document.activeElement;
+                const calcEl = document.getElementById('floating-calc');
+                // Разрешаем фокус внутри iframe дашборда Air Astana и внутри плавающего калькулятора
+                if (activeEl && activeEl.id === 'aira-simulator-iframe') return;
+                if (interactingWithAllowedWidget) return;
+                if (calcEl && calcEl.contains(activeEl)) return;
+
+                registerCheatAttempt(
+                    "Выход из окна экзамена / открытие стороннего приложения",
+                    "Leaving the exam window / opening an external application"
+                );
+            }, 150);
+        });
+
+        // Блокировка Copy / Paste / Cut
+        ['copy', 'paste', 'cut'].forEach(evtName => {
+            document.addEventListener(evtName, (e) => {
+                if (!examActive || examLocked) return;
+                // Разрешаем копировать только итоговый резервный токен после отправки
+                if (e.target && e.target.id === 'p-token') return;
+                e.preventDefault();
+                registerCheatAttempt(
+                    `Попытка использовать буфер обмена (${evtName.toUpperCase()})`,
+                    `Attempt to use clipboard (${evtName.toUpperCase()})`
+                );
+            });
+        });
+
+        // Блокировка горячих клавиш (Ctrl+C, Ctrl+V, Ctrl+X, F12, PrintScreen)
+        document.addEventListener('keydown', (e) => {
+            if (!examActive || examLocked) return;
+            const key = e.key.toLowerCase();
+            if ((e.ctrlKey || e.metaKey) && ['c', 'v', 'x', 'u', 's'].includes(key)) {
+                e.preventDefault();
+                registerCheatAttempt(
+                    `Запрещённая комбинация клавиш (Ctrl+${key.toUpperCase()})`,
+                    `Prohibited keyboard shortcut (Ctrl+${key.toUpperCase()})`
+                );
+            } else if (e.key === 'F12' || e.key === 'PrintScreen') {
+                e.preventDefault();
+                registerCheatAttempt(
+                    `Запрещённая системная клавиша (${e.key})`,
+                    `Prohibited system key (${e.key})`
+                );
+            }
+        });
+
+        // Запрет контекстного меню правой кнопки мыши во время экзамена
+        document.addEventListener('contextmenu', (e) => {
+            if (examActive && !examLocked) e.preventDefault();
+        });
+
+        // ==========================================
+        // ПЛАВАЮЩИЙ КАЛЬКУЛЯТОР (DRAGGABLE, БЕЗ ЗАТЕМНЕНИЯ)
+        // ==========================================
+        let calcExpr = "";
+
+        function toggleFloatingCalculator() {
+            const el = document.getElementById('floating-calc');
+            if (el) el.classList.toggle('hidden');
+        }
+
+        function calcAppend(val) {
+            if (calcExpr === "Error") calcExpr = "";
+            calcExpr += val;
+            document.getElementById('calc-display').value = calcExpr || "0";
+        }
+
+        function calcClear() {
+            calcExpr = "";
+            document.getElementById('calc-display').value = "0";
+        }
+
+        function calcBackspace() {
+            if (calcExpr === "Error") calcExpr = "";
+            calcExpr = calcExpr.slice(0, -1);
+            document.getElementById('calc-display').value = calcExpr || "0";
+        }
+
+        function calcSquare() {
+            try {
+                const current = Function('"use strict";return (' + (calcExpr || "0") + ')')();
+                const sq = Number((current * current).toFixed(4));
+                calcExpr = String(sq);
+                document.getElementById('calc-display').value = calcExpr;
+            } catch (e) {
+                calcExpr = "Error";
+                document.getElementById('calc-display').value = "Error";
+            }
+        }
+
+        function calcEvaluate() {
+            try {
+                if (!calcExpr) return;
+                // Разрешаем только безопасные математические символы
+                if (!/^[0-9+\-*/().\s]+$/.test(calcExpr)) throw new Error("Invalid");
+                const result = Function('"use strict";return (' + calcExpr + ')')();
+                const formatted = Number.isFinite(result) ? String(Number(result.toFixed(4))) : "Error";
+                calcExpr = formatted === "Error" ? "" : formatted;
+                document.getElementById('calc-display').value = formatted;
+            } catch (e) {
+                calcExpr = "";
+                document.getElementById('calc-display').value = "Error";
+            }
+        }
+
+        function initDraggableCalculator() {
+            const calc = document.getElementById('floating-calc');
+            const header = document.getElementById('calc-drag-header');
+            if (!calc || !header) return;
+
+            let isDragging = false;
+            let offsetX = 0;
+            let offsetY = 0;
+
+            calc.addEventListener('mousedown', () => { interactingWithAllowedWidget = true; });
+            window.addEventListener('mouseup', () => {
+                isDragging = false;
+                setTimeout(() => { interactingWithAllowedWidget = false; }, 100);
+            });
+
+            header.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                const rect = calc.getBoundingClientRect();
+                offsetX = e.clientX - rect.left;
+                offsetY = e.clientY - rect.top;
+                calc.style.right = 'auto';
+                calc.style.left = rect.left + 'px';
+                calc.style.top = rect.top + 'px';
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                const maxX = window.innerWidth - calc.offsetWidth - 8;
+                const maxY = window.innerHeight - calc.offsetHeight - 8;
+                const nextX = Math.max(8, Math.min(maxX, e.clientX - offsetX));
+                const nextY = Math.max(8, Math.min(maxY, e.clientY - offsetY));
+                calc.style.left = nextX + 'px';
+                calc.style.top = nextY + 'px';
+            });
+        }
+    </script>
+</body>
+</html>
