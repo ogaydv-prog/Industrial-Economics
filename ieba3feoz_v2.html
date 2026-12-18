@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Industrial Economics Exam: Ozempic (GLP-1) | AlmaU 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131720;
+      --subtle: #1a202c;
+      --border: #2a3346;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.08), transparent 34%),
+        radial-gradient(circle at 88% 12%, rgba(52, 211, 153, 0.06), transparent 32%),
+        linear-gradient(180deg, #0e1118 0%, #090b10 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .card {
+      background: linear-gradient(180deg, rgba(22, 27, 38, 0.96) 0%, rgba(16, 20, 29, 0.98) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    .subcard {
+      background: rgba(26, 32, 44, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    }
+    /* Vintage radio-dial tuner track & narrow colored center line */
+    .dial-wrap {
+      position: relative;
+      padding: 8px 0 4px 0;
+    }
+    .dial-ticks {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 5px;
+      padding: 0 4px;
+    }
+    .dial-ticks span {
+      width: 1px;
+      height: 5px;
+      background: rgba(148, 163, 184, 0.28);
+    }
+    .dial-ticks span.major {
+      height: 8px;
+      background: rgba(148, 163, 184, 0.58);
+    }
+    input[type="range"].dial-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background:
+        linear-gradient(90deg, #0ea5e9, #38bdf8 50%, #818cf8) center / 100% 2px no-repeat,
+        linear-gradient(180deg, #090c12 0%, #141923 100%);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8);
+      outline: none;
+    }
+    input[type="range"].dial-slider.rose {
+      background:
+        linear-gradient(90deg, #f43f5e, #fb7185) center / 100% 2px no-repeat,
+        linear-gradient(180deg, #090c12 0%, #141923 100%);
+    }
+    input[type="range"].dial-slider.emerald {
+      background:
+        linear-gradient(90deg, #10b981, #34d399) center / 100% 2px no-repeat,
+        linear-gradient(180deg, #090c12 0%, #141923 100%);
+    }
+    input[type="range"].dial-slider.amber {
+      background:
+        linear-gradient(90deg, #d97706, #fbbf24) center / 100% 2px no-repeat,
+        linear-gradient(180deg, #090c12 0%, #141923 100%);
+    }
+    input[type="range"].dial-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 22px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 45%, #64748b 100%);
+      border: 1px solid #0f172a;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.55), 0 2px 6px rgba(0, 0, 0, 0.7);
+      cursor: pointer;
+    }
+    input[type="range"].dial-slider::-moz-range-thumb {
+      width: 14px;
+      height: 22px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 45%, #64748b 100%);
+      border: 1px solid #0f172a;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.55), 0 2px 6px rgba(0, 0, 0, 0.7);
+      cursor: pointer;
+    }
+    .chart-box {
+      position: relative;
+      width: 100%;
+      height: 300px;
+    }
+    textarea, input[type="text"], input[type="number"], select {
+      background: #0b0f17;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    textarea:focus, input:focus, select:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+    }
+    .badge-word {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      color: #f87171;
+    }
+  </style>
+</head>
+<body class="p-4 md:p-6">
+
+  <!-- TOP HEADER -->
+  <header class="max-w-6xl mx-auto card px-4 md:px-6 py-3.5 mb-5 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3.5">
+      <img
+        src="almau.jpg"
+        alt="AlmaU Logo"
+        class="w-11 h-11 rounded-full object-cover bg-white border border-sky-400/50 shadow-lg shadow-sky-500/10 shrink-0"
+        onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';"
+      />
+      <div
+        id="logo-fallback"
+        style="display:none"
+        class="w-11 h-11 rounded-full bg-slate-900 border border-sky-400/50 items-center justify-center text-sky-400 font-black text-xs tracking-tighter shrink-0"
+      >
+        AlmaU
+      </div>
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-widest text-sky-400" id="ui-badge">
+          ЭКЗАМЕН • ИНДУСТРИАЛЬНАЯ ЭКОНОМИКА • КЕЙС GLP-1
+        </div>
+        <h1 class="text-sm md:text-base font-extrabold text-white" id="ui-title">
+          Интерактивный экзамен: Экономика Оземпика (Ozempic / Novo Nordisk)
+        </h1>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2.5 flex-wrap">
+      <div class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-700 text-xs">
+        <button id="btn-lang-ru" class="px-2.5 py-1 rounded-md font-bold bg-sky-500 text-slate-950 cursor-pointer">RU</button>
+        <button id="btn-lang-en" class="px-2.5 py-1 rounded-md font-bold text-slate-400 hover:text-white cursor-pointer">EN</button>
+      </div>
+      <button id="btn-calc" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 cursor-pointer">
+        🧮 <span id="ui-calc-btn">Калькулятор</span>
+      </button>
+      <div class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 flex items-center gap-2">
+        <span class="text-[11px] text-slate-400" id="ui-time-lbl">Осталось:</span>
+        <span id="exam-timer" class="mono text-sm font-extrabold text-emerald-400">50:00</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto">
+
+    <!-- STUDENT ENTRY GATE -->
+    <section id="gate-card" class="card p-6 md:p-8 max-w-2xl mx-auto mt-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 text-xs font-bold mb-3" id="ui-gate-pill">
+        Индивидуальный билет • 50 минут
+      </div>
+      <h2 class="text-xl md:text-2xl font-black text-white mb-2" id="ui-gate-title">Вход в экзамен: выбор студента</h2>
+      <p class="text-sm text-slate-300 leading-relaxed mb-5" id="ui-gate-desc">
+        Выберите свою фамилию из списка, подтвердите соблюдение Правил академической честности AlmaU и нажмите «Подтвердить». После этого откроется ваш индивидуальный симулятор, задания и запустится таймер 50:00.
+      </p>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5" id="ui-select-lbl">Студент</label>
+          <select id="student-select" class="w-full px-3.5 py-2.5 text-sm font-semibold"></select>
+        </div>
+
+        <label class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-900/80 border border-slate-700 cursor-pointer">
+          <input id="honesty-cb" type="checkbox" class="mt-1 w-4 h-4 accent-sky-500" />
+          <span class="text-xs text-slate-300 leading-relaxed" id="ui-honesty">
+            Я подтверждаю, что обязуюсь строго соблюдать Правила академической честности и Этический кодекс AlmaU. Я осознаю, что при списывании или использовании посторонней помощи результаты экзамена аннулируются (оценка FX).
+          </span>
+        </label>
+
+        <div id="gate-err" class="text-xs font-bold text-rose-400 min-h-[18px]"></div>
+
+        <button id="btn-confirm" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm transition cursor-pointer shadow-lg shadow-sky-500/20">
+          <span id="ui-confirm-btn">Подтвердить и начать экзамен</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- EXAM WORKSPACE -->
+    <section id="workspace" class="hidden space-y-5">
+
+      <!-- Active Student Info Banner -->
+      <div class="card p-4 md:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400" id="active-case-tag"></div>
+          <h2 class="text-lg md:text-xl font-black text-white mt-0.5" id="active-case-title"></h2>
+          <p class="text-xs text-slate-400 mt-1" id="active-student-info"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="proctor-pill" class="px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-300 text-[11px] font-bold">
+            ⚠ Выход со вкладки фиксируется
+          </span>
+        </div>
+      </div>
+
+      <!-- Case Brief & KPIs -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="card p-5 lg:col-span-2">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-400 mb-2" id="ui-brief-title">Контекст кейса и данные</h3>
+          <p id="case-description" class="text-sm text-slate-200 leading-relaxed mb-4"></p>
+          <div id="case-kpis" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- Reference Price Strip -->
+        <div class="card p-5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-400 mb-2.5" id="ui-ref-title">Ориентиры цен Ozempic / мес</h3>
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between p-2 rounded-lg bg-slate-900/70 border border-slate-800">
+              <span class="text-slate-300">🇺🇸 США (List Price, KFF)</span>
+              <span class="mono font-bold text-rose-400">$936</span>
+            </div>
+            <div class="flex justify-between p-2 rounded-lg bg-slate-900/70 border border-slate-800">
+              <span class="text-slate-300">🇺🇸 США (Net Price est.)</span>
+              <span class="mono font-bold text-amber-400">~$449</span>
+            </div>
+            <div class="flex justify-between p-2 rounded-lg bg-slate-900/70 border border-slate-800">
+              <span class="text-slate-300">🇰🇿 Казахстан (ориентир)</span>
+              <span class="mono font-bold text-sky-400">~$150</span>
+            </div>
+            <div class="flex justify-between p-2 rounded-lg bg-slate-900/70 border border-slate-800">
+              <span class="text-slate-300">🇩🇪 Германия / 🇬🇧 Британия</span>
+              <span class="mono font-bold text-emerald-400">$93–$103</span>
+            </div>
+            <div class="flex justify-between p-2 rounded-lg bg-slate-900/70 border border-slate-800">
+              <span class="text-slate-300">🇫🇷 Франция</span>
+              <span class="mono font-bold text-teal-400">$83</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Simulator Section -->
+      <div class="card p-5 md:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-700/70">
+          <div>
+            <h3 class="text-base font-extrabold text-white" id="sim-title">Интерактивный симулятор кейса</h3>
+            <p class="text-xs text-slate-400" id="sim-subtitle"></p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-[11px] mono text-sky-300 font-bold" id="sim-tag">● Live Model</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div id="sim-controls" class="lg:col-span-5 space-y-3.5"></div>
+          <div class="lg:col-span-7">
+            <div class="subcard p-3">
+              <div class="chart-box">
+                <canvas id="caseChart"></canvas>
+              </div>
+            </div>
+            <div id="chart-hint" class="text-[11px] text-slate-400 mt-2 flex items-center gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Deep Exam Questions -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Q1: Numeric Calculation + Chart Reading -->
+        <div class="card p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[11px] font-bold" id="ui-q1-badge">Вопрос 1 • Расчёт (35 б.)</span>
+            </div>
+            <p id="q1-prompt" class="text-xs md:text-sm text-slate-200 leading-relaxed mb-3"></p>
+            <div id="q1-formula" class="p-2.5 rounded-lg bg-slate-900 border border-slate-700 mono text-[11px] text-sky-300 mb-3"></div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-400 mb-1" id="ui-q1-lbl">Ваш числовой ответ (можно с точкой или запятой):</label>
+            <input id="ans-num" type="text" placeholder="Например: 1250" class="w-full px-3.5 py-2.5 text-sm mono font-bold text-emerald-300" />
+            <p class="text-[11px] text-slate-500 mt-1" id="q1-unit"></p>
+          </div>
+        </div>
+
+        <!-- Q2: Analysis tied to chart -->
+        <div class="card p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2 gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 text-[11px] font-bold" id="ui-q2-badge">Вопрос 2 • Анализ графика (35 б.)</span>
+              <span id="badge-w-q2" class="badge-word">0 слов</span>
+            </div>
+            <p id="q2-prompt" class="text-xs md:text-sm text-slate-200 leading-relaxed mb-3"></p>
+          </div>
+          <textarea id="ans-analysis" rows="6" class="w-full p-3 text-xs md:text-sm leading-relaxed" placeholder="Напишите развёрнутый анализ с опорой на график (цель 40–70 слов)..."></textarea>
+        </div>
+
+        <!-- Q3: Forecast & Scenario -->
+        <div class="card p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2 gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-bold" id="ui-q3-badge">Вопрос 3 • Сценарий и прогноз (30 б.)</span>
+              <span id="badge-w-q3" class="badge-word">0 слов</span>
+            </div>
+            <p id="q3-prompt" class="text-xs md:text-sm text-slate-200 leading-relaxed mb-3"></p>
+          </div>
+          <textarea id="ans-forecast" rows="6" class="w-full p-3 text-xs md:text-sm leading-relaxed" placeholder="Сформулируйте прогноз и рекомендацию по данным симулятора (цель 35–60 слов)..."></textarea>
+        </div>
+      </div>
+
+      <!-- Submit Bar -->
+      <div class="card p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="text-xs text-slate-300" id="ui-submit-hint">
+          Проверьте числовой расчёт, оба текстовых ответа и нажмите кнопку отправки в ведомость преподавателя.
+        </div>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
+          <div id="submit-status" class="text-xs font-bold"></div>
+          <button id="btn-submit" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm transition cursor-pointer shadow-lg shadow-emerald-500/20">
+            <span id="ui-submit-btn">Завершить и отправить ответы</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    const EXAM_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbySoXf2V8haPwsYc-AZQegjlFgUV6f4yQHQy8Nv1MyCcb7lJ4zcfTi7d8pHKJB2YOiN/exec";
+    const EXAM_DURATION_MS = 50 * 60 * 1000;
+    const PENALTY_3_LEAVES = 15;
+
+    const STUDENTS = [
+      { id: 0, name: "ТЕСТОВЫЙ СТУДЕНТ (Предпросмотр)", caseKey: "retail_alloc" },
+      { id: 1, name: "Кривенко Ника Витальевна", caseKey: "retail_alloc" },
+      { id: 2, name: "Қабдолда Камилла Болатқызы", caseKey: "fashion_secondary" },
+      { id: 3, name: "Макульбекова Жасмин", caseKey: "price_discrim" },
+      { id: 4, name: "Махсед Дәулет Махмудович", caseKey: "hta_reg" },
+      { id: 5, name: "Тян Кирилл Михайлович", caseKey: "denmark_macro" }
+    ];
+
+    const DIAL_TICKS_HTML = `<div class="dial-ticks">${Array.from({length: 17}, (_, i) => `<span class="${i % 4 === 0 ? 'major' : ''}"></span>`).join('')}</div>`;
+
+    const CASES = {
+      retail_alloc: {
+        tag: { ru: "Ozempic: ограниченные мощности и аллокация поставок", en: "Ozempic: Constrained Capacity & Supply Allocation" },
+        title: { ru: "Дефицит мощностей Ozempic: как цены и скидки распределяют поставки", en: "Ozempic Capacity Crunch: How Prices & Rebates Allocate Supply" },
+        desc: {
+          ru: "Кейс полностью по Ozempic (Novo Nordisk). После взрывного роста спроса на GLP-1 узким местом стали линии розлива шприц-ручек (расширение через покупку 3 заводов Catalent за $11.7 млрд). При ограниченных мощностях компания распределяет партии между США, Европой и остальным миром в зависимости от чистой маржи (Net Price − MC).",
+          en: "Pure Ozempic (Novo Nordisk) case. Following surging GLP-1 demand, fill-finish pen lines became the bottleneck (expanded via 3 Catalent plants for $11.7B). With constrained capacity, Novo Nordisk allocates batches across the US, Europe, and RoW based on net margin (Net Price − MC)."
+        },
+        kpis: [
+          { lbl: { ru: "List Price США", en: "US List Price" }, val: "$936/мес", color: "text-rose-400" },
+          { lbl: { ru: "Скидка PBM (Rebate)", en: "PBM Rebate" }, val: "52%", color: "text-amber-400" },
+          { lbl: { ru: "Мощность заводов", en: "Plant Capacity" }, val: "12 млн/мес", color: "text-sky-400" }
+        ],
+        simSub: { ru: "Двигайте винтажные слайдеры: как скидка PBM и мощность заводов меняют чистую цену США и распределение квот", en: "Move the dial sliders: see how PBM rebates and plant capacity shift US net price and supply quotas" },
+        chartHint: { ru: "Подсказка по графику: синий столбец — физический объём поставок (млн курсов/мес), зелёный — выручка ($ млрд/мес). Проверьте, как резко падает выручка США при росте скидки PBM до 70%.", en: "Chart tip: blue bar = physical courses (M/mo), green = revenue ($B/mo). Test how US revenue drops when PBM rebates rise to 70%." },
+        q1: {
+          ru: "По базовому положению слайдеров (List Price $936, Rebate 52%) рассчитайте чистую цену (Net Price) в США и умножьте её на месячный объём 8 млн курсов (ответ дайте в $ млрд, округлите до 2 знаков).",
+          en: "At baseline sliders (List Price $936, Rebate 52%), calculate US Net Price and multiply by 8M monthly courses (answer in $ billions, rounded to 2 decimals).",
+          formula: "Net = 936 × (1 − 0.52) ;  Rev ($B) = (Net × 8) / 1000",
+          unit: { ru: "Единицы: $ млрд (например, 3.59)", en: "Units: $ billions (e.g., 3.59)" }
+        },
+        q2: {
+          ru: "Посмотрите на график и объясните (~50 слов): почему даже при скидке PBM 52% зелёный столбец выручки США остаётся на порядок выше Европы, и как это вынуждает Novo Nordisk распределять дефицитные линии розлива?",
+          en: "Looking at the chart, explain (~50 words): why does the green US revenue bar remain vastly higher than Europe even at a 52% PBM rebate, and how does this drive allocation of scarce fill-finish lines?"
+        },
+        q3: {
+          ru: "Сдвиньте мощность заводов с 12 до 20 млн/мес (ввод Catalent). Опираясь на график (~40–60 слов), спрогнозируйте, как изменится доступность Ozempic в Европе и развивающихся рынках и при каком уровне скидок PBM США потеряют приоритет?",
+          en: "Move capacity from 12 to 20M/mo (Catalent ramp-up). Based on the chart (~40–60 words), forecast how Ozempic availability shifts in Europe/EM and at what PBM rebate level the US loses priority."
+        }
+      },
+
+      fashion_secondary: {
+        tag: { ru: "Мода, вторичные рынки и ателье (Кейс RTVI)", en: "Fashion, Secondary Markets & Tailoring (RTVI Case)" },
+        title: { ru: "Экономика похудения: перекрёстный спрос на ателье, секонд-хенд и одежду", en: "Weight-Loss Economy: Cross-Demand in Tailoring, Thrift & Apparel" },
+        desc: {
+          ru: "По данным опросов из кейса RTVI, 11% взрослых в США уже принимают препараты GLP-1, 80% откладывают покупку новой одежды (в среднем 6 месяцев), а 9 из 10 испытывают проблемы с посадкой джинсов. Потребители массово несут ремни, сумки и обувь в ателье (арбитраж: $40 ремонт против $1 000 новая вещь), пока вес нестабилен (у 60% возможен откат за год после отмены).",
+          en: "According to the RTVI case, 11% of US adults use GLP-1 drugs, 80% delay buying new clothes (~6 months), and 9 in 10 face jean-fit issues. Consumers bring belts and bags to tailors ($40 repair vs $1,000 new item) while weight remains unstable (60% regain within a year after stopping)."
+        },
+        kpis: [
+          { lbl: { ru: "Охват GLP-1 в США", en: "US GLP-1 Uptake" }, val: "11%", color: "text-sky-400" },
+          { lbl: { ru: "Откладывают покупки", en: "Delay Purchases" }, val: "80%", color: "text-amber-400" },
+          { lbl: { ru: "Откат веса за год", en: "Weight Regain (1Y)" }, val: "60%", color: "text-rose-400" }
+        ],
+        simSub: { ru: "Оцените, как рост охвата GLP-1 и средняя потеря веса усиливают поляризацию между победителями и проигравшими", en: "See how higher GLP-1 uptake and weight loss widen the gap between winning and losing sectors" },
+        chartHint: { ru: "Подсказка по графику: сравните правую (зелёную) и левую (красную) стороны от нулевой оси — при охвате 20% переток спроса удваивается.", en: "Chart tip: compare green gains vs red losses relative to zero — at 20% uptake, cross-sector shifts nearly double." },
+        q1: {
+          ru: "Базовая выручка сети ателье составляет $200 тыс./мес. По графику при охвате 11% и потере веса 15% спрос на ремонт вырастает на +18.5%. Рассчитайте новую месячную выручку сети ателье (в $ тыс.).",
+          en: "A tailoring chain earns $200K/month baseline revenue. On the chart, at 11% uptake and 15% weight loss, demand rises +18.5%. Calculate new monthly revenue (in $K).",
+          formula: "Rev_new = 200 × (1 + 0.185)",
+          unit: { ru: "Единицы: $ тыс. (например, 237)", en: "Units: $ thousand (e.g., 237)" }
+        },
+        q2: {
+          ru: "Используя график (~50 слов), объясните через перекрёстную эластичность спроса и арбитраж потребителя ($40 ремонт vs $1 000 новая вещь), почему зелёные сегменты (ателье, ресейл, athleisure) растут, а деним и фастфуд проседают.",
+          en: "Using the chart (~50 words), explain via cross-demand effects and consumer arbitrage ($40 repair vs $1,000 new item) why green sectors grow while denim and fast food shrink."
+        },
+        q3: {
+          ru: "Увеличьте охват GLP-1 на слайдере до 20% и учтите риск отката веса у 60% пациентов. Дайте прогноз (~40–60 слов): какие бизнес-модели (подписка/аренда, ресейл, универсальные размеры) переживут волну и снизят риски затоваривания?",
+          en: "Push GLP-1 uptake to 20% and account for the 60% weight-regain risk. Forecast (~40–60 words) which business models (rental, resale, flexible sizing) survive best and mitigate inventory risk."
+        }
+      },
+
+      price_discrim: {
+        tag: { ru: "Ценовая дискриминация 3-й степени", en: "Third-Degree Price Discrimination" },
+        title: { ru: "Почему Ozempic в США стоит $936, в Казахстане ~$150, а в ЕС ~$83–103?", en: "Why is Ozempic $936 in the US, ~$150 in Kazakhstan, and ~$83–103 in the EU?" },
+        desc: {
+          ru: "Международный рынок GLP-1 — классический пример ценовой дискриминации 3-й степени. В США высокая распространённость ожирения (>40%) и система посредников PBM/Rebates толкают прейскурантную цену к $936–$1 000+. В Европе и Казахстане более высокая ценовая эластичность спроса и жёсткие переговоры госзакупщиков удерживают цены в разы ниже.",
+          en: "The global GLP-1 market is a textbook example of third-degree price discrimination. In the US, high obesity rates (>40%) and PBM rebates push list prices to $936–$1,000+. In Europe and Kazakhstan, more elastic demand and strong national buyers keep prices much lower."
+        },
+        kpis: [
+          { lbl: { ru: "США (List Price)", en: "US List Price" }, val: "$936", color: "text-rose-400" },
+          { lbl: { ru: "Казахстан (ориентир)", en: "Kazakhstan (est.)" }, val: "~$150", color: "text-sky-400" },
+          { lbl: { ru: "Европа / Франция", en: "Europe / France" }, val: "$83–$103", color: "text-emerald-400" }
+        ],
+        simSub: { ru: "Сравните цены по странам относительно пунктирной линии единой цены ($400) и смоделируйте разрыв", en: "Compare country prices against the dashed uniform price line ($400) and model the gap" },
+        chartHint: { ru: "Подсказка по графику: пунктирная линия — ориентир единой мировой цены $400/мес. Видно, какие страны находятся выше неё, а какие значительно ниже.", en: "Chart tip: dashed line = $400/mo uniform price benchmark. Notice which markets sit above vs far below it." },
+        q1: {
+          ru: "Фирма продаёт 10 уп. в США по $936 и 40 уп. в Казахстане/ЕС по $150. Посчитайте общую выручку при дискриминации и вычтите выручку при единой цене $400 (пунктир на графике) за все 50 уп. Найдите ΔRev.",
+          en: "A firm sells 10 units in the US at $936 and 40 units in KZ/EU at $150. Calculate total revenue under discrimination minus uniform pricing at $400 (dashed line) for all 50 units. Find ΔRev.",
+          formula: "Rev_disc = 10×936 + 40×150 ;  Rev_uni = 50×400 ;  ΔRev = Rev_disc − Rev_uni",
+          unit: { ru: "Единицы: $ (только число, без знака $, например: -4640)", en: "Units: $ (number only, e.g., -4640)" }
+        },
+        q2: {
+          ru: "По графику (~50 слов), опираясь на MR_US = MR_EU = MC и ценовую эластичность |Ed|: почему США находятся далеко справа от линии $400, а Франция и Германия — внизу? Назовите 3 институциональные причины.",
+          en: "Using the chart (~50 words) and MR_US = MR_EU = MC: why is the US far to the right of the $400 line while France and Germany are at the bottom? Give 3 institutional reasons."
+        },
+        q3: {
+          ru: "Снизьте цену в США на слайдере к европейскому уровню. Дайте прогноз (~40–60 слов): как отреагирует компания на рынках Казахстана/ЕС (рост цен, уход с рынка, дефицит) при введении внешнего референтного ценообразования в США?",
+          en: "Lower the US price slider toward EU levels. Forecast (~40–60 words) how the drugmaker reacts in KZ/EU (price hikes, market exit, rationing) under US external reference pricing."
+        }
+      },
+
+      hta_reg: {
+        tag: { ru: "HTA / QALY и ценовое регулирование", en: "HTA / QALY & Price Regulation" },
+        title: { ru: "Оценка технологий здравоохранения (HTA): окупается ли Оземпик для страховщика?", en: "Health Technology Assessment (HTA): Does Ozempic Pay Off for Insurers?" },
+        desc: {
+          ru: "При решении о включении препарата в госзакупки или страховку регуляторы считают коэффициент ICER (цена за 1 дополнительный год качественной жизни, QALY) и сравнивают его с порогом готовности платить (WTP, например $50 000/QALY). Дополнительно возникает проблема несовпадения горизонтов: страховщик платит сейчас, а экономия от предотвращённых инфарктов приходит через годы.",
+          en: "When deciding on reimbursement, regulators calculate the ICER (cost per additional QALY) and compare it to a willingness-to-pay threshold (WTP, e.g. $50,000/QALY). There is also a time-horizon mismatch: insurers pay today while savings from prevented strokes/heart attacks arrive years later."
+        },
+        kpis: [
+          { lbl: { ru: "Порог WTP (США)", en: "US WTP Threshold" }, val: "$50,000/QALY", color: "text-emerald-400" },
+          { lbl: { ru: "Базовая экономия", en: "Base Savings" }, val: "$3,200/год", color: "text-sky-400" },
+          { lbl: { ru: "Прирост QALY", en: "QALY Gain" }, val: "0.08/год", color: "text-amber-400" }
+        ],
+        simSub: { ru: "Подбирайте чистую цену курса, QALY и экономию на осложнениях, чтобы увидеть точку окупаемости и ICER", en: "Adjust net price, QALY gain, and avoided complications to track break-even and ICER" },
+        chartHint: { ru: "Подсказка по графику: синяя кривая — накопленные затраты страховщика, зелёная — накопленная экономия на осложнениях. Оцените разрыв между ними на 3-й год.", en: "Chart tip: blue curve = cumulative drug cost, green = cumulative avoided complications. Check the gap at Year 3." },
+        q1: {
+          ru: "При базовых слайдерах ($450/мес × 12 мес., экономия $3 200/год, прирост 0.08 QALY/год) рассчитайте коэффициент ICER ($ за 1 QALY).",
+          en: "At baseline sliders ($450/mo × 12 mo, $3,200/yr savings, 0.08 QALY/yr gain), calculate the ICER ($ per QALY).",
+          formula: "ICER = (Price × 12 − Avoided) / QALY",
+          unit: { ru: "Единицы: $ / QALY (например, 27500)", en: "Units: $ / QALY (e.g., 27500)" }
+        },
+        q2: {
+          ru: "Сравните синюю и зелёную кривые на графике (~50 слов): почему при цене >$900/мес ICER превышает порог WTP $50k и зачем национальные фонды ОМС требуют скидки (rebates) и соглашения о разделении рисков?",
+          en: "Compare the blue and green curves (~50 words): why does a price >$900/mo push ICER above the $50k WTP threshold, and why do public payers demand rebates or risk-sharing deals?"
+        },
+        q3: {
+          ru: "Пациенты в США меняют частного страховщика каждые 2–3 года. Опираясь на разрыв кривых в первые 3 года (~40–60 слов), спрогнозируйте, почему частным страховщикам невыгодно оплачивать Ozempic в отличие от государственных программ.",
+          en: "US patients switch private insurers every 2–3 years. Using the Year 1–3 gap on the chart (~40–60 words), forecast why private insurers under-cover Ozempic compared to public payers."
+        }
+      },
+
+      denmark_macro: {
+        tag: { ru: "Макроэкономика малой открытой экономики", en: "Small Open Economy Macroeconomics" },
+        title: { ru: "Эффект Novo Nordisk для ВВП, экспорта, платёжного баланса и курса кроны Дании", en: "The Novo Nordisk Effect on Denmark's GDP, Exports & Currency Peg" },
+        desc: {
+          ru: "Одна фармацевтическая компания — Novo Nordisk (выручка DKK 309,1 млрд, продажи Ozempic DKK 127,1 млрд, налог в казну Дании DKK 24,15 млрд ≈ 20,3% всего КПН страны) — обеспечила рекордный профицит счёта текущих операций (12,3% ВВП). При жёсткой привязке кроны к евро (7.46038 DKK/EUR) приток валюты от продаж в США вынуждает ЦБ Дании держать ставку ниже ЕЦБ (-40 б.п.).",
+          en: "A single firm — Novo Nordisk (revenue DKK 309.1B, Ozempic DKK 127.1B, Danish CIT DKK 24.15B ≈ 20.3% of national CIT) — drove a record current account surplus (12.3% of GDP). Under the EUR/DKK peg (7.46038), USD export inflows force Danmarks Nationalbank to keep rates below the ECB (-40 bps)."
+        },
+        kpis: [
+          { lbl: { ru: "Выручка / ВВП Дании", en: "Rev / DK GDP" }, val: "9.9% ВВП", color: "text-sky-400" },
+          { lbl: { ru: "Счёт тек. операций", en: "Current Account" }, val: "12.3% ВВП", color: "text-emerald-400" },
+          { lbl: { ru: "Паритет EUR/DKK", en: "EUR/DKK Peg" }, val: "7.46038", color: "text-rose-400" }
+        ],
+        simSub: { ru: "Изменяйте объём экспорта GLP-1 и долю выручки из США, чтобы увидеть сдвиг столбца 2026 (Sim) и спреда ставки", en: "Adjust GLP-1 exports and US revenue share to shift the 2026 (Sim) bar and policy rate spread" },
+        chartHint: { ru: "Подсказка по графику: сравните синий столбец (ВВП с фармой) и серый (ВВП без фармы) — разница показывает зависимость экономики Дании от одного сектора.", en: "Chart tip: compare blue bars (GDP with pharma) vs gray (GDP ex-pharma) to see Denmark's single-sector reliance." },
+        q1: {
+          ru: "Номинальный ВВП Дании составляет DKK 3 118 млрд, а выручка Novo Nordisk — DKK 309.1 млрд. Рассчитайте отношение выручки компании к ВВП Дании в процентах (округлите до 1 знака после запятой).",
+          en: "Denmark's nominal GDP is DKK 3,118B and Novo Nordisk's revenue is DKK 309.1B. Calculate revenue as a % of Danish GDP (round to 1 decimal place).",
+          formula: "(309.1 / 3118) × 100",
+          unit: { ru: "Единицы: % (например, 9.9)", en: "Units: % (e.g., 9.9)" }
+        },
+        q2: {
+          ru: "По графику (~50 слов): объясните разрыв между ВВП с фармой и без фармы, а также механизм, почему приток USD от продаж Ozempic при фиксированном курсе EUR/DKK вынуждает ЦБ Дании держать ставку ниже ставки ЕЦБ.",
+          en: "Using the chart (~50 words): explain the gap between GDP with vs ex-pharma, and why USD inflows under the EUR/DKK peg force Danmarks Nationalbank to hold rates below the ECB."
+        },
+        q3: {
+          ru: "Опустите экспорт GLP-1 на слайдере с $37 до $20 млрд. Дайте прогноз (~40–60 слов): как изменится столбец 2026 (Sim) и зелёная линия счёта текущих операций? В чём риск «синдрома Nokia» для Дании?",
+          en: "Drop GLP-1 exports on the slider from $37B to $20B. Forecast (~40–60 words) how the 2026 (Sim) bar and green current-account line react, and explain the 'Nokia syndrome' risk for Denmark."
+        }
+      }
+    };
+
+    let state = {
+      lang: 'ru',
+      studentId: -1,
+      studentName: '',
+      caseKey: '',
+      confirmed: false,
+      submitted: false,
+      startTimeMs: null,
+      tabLeaves: 0,
+      simSnapshot: {}
+    };
+
+    let timerInt = null;
+    let activeChart = null;
+
+    function countWords(txt) {
+      const s = String(txt || '').trim();
+      return s ? s.split(/\s+/).filter(Boolean).length : 0;
+    }
+
+    function updateWordBadge(taId, badgeId, minW, optMax) {
+      const ta = document.getElementById(taId);
+      const b = document.getElementById(badgeId);
+      if (!ta || !b) return;
+      const w = countWords(ta.value);
+      b.textContent = state.lang === 'en' ? `${w} words` : `${w} слов`;
+      if (w < minW) {
+        b.style.color = '#f87171';
+        b.style.borderColor = 'rgba(248,113,113,0.4)';
+      } else if (w <= optMax) {
+        b.style.color = '#34d399';
+        b.style.borderColor = 'rgba(52,211,153,0.4)';
+      } else {
+        b.style.color = '#fbbf24';
+        b.style.borderColor = 'rgba(251,191,36,0.4)';
+      }
+    }
+
+    function populateStudents() {
+      const sel = document.getElementById('student-select');
+      const ph = state.lang === 'en' ? '— Select your name —' : '— Выберите свою фамилию —';
+      sel.innerHTML = `<option value="-1" disabled selected>${ph}</option>` +
+        STUDENTS.map(s => `<option value="${s.id}">#${s.id} — ${s.name}</option>`).join('');
+    }
+
+    function applyStaticI18N() {
+      const isEN = state.lang === 'en';
+      document.getElementById('ui-badge').textContent = isEN
+        ? 'EXAM • INDUSTRIAL ECONOMICS • GLP-1 CASE'
+        : 'ЭКЗАМЕН • ИНДУСТРИАЛЬНАЯ ЭКОНОМИКА • КЕЙС GLP-1';
+      document.getElementById('ui-title').textContent = isEN
+        ? 'Interactive Exam: Economics of Ozempic (Novo Nordisk)'
+        : 'Интерактивный экзамен: Экономика Оземпика (Ozempic / Novo Nordisk)';
+      document.getElementById('ui-calc-btn').textContent = isEN ? 'Calculator' : 'Калькулятор';
+      document.getElementById('ui-time-lbl').textContent = isEN ? 'Time left:' : 'Осталось:';
+      document.getElementById('ui-gate-pill').textContent = isEN ? 'Individual Case • 50 minutes' : 'Индивидуальный билет • 50 минут';
+      document.getElementById('ui-gate-title').textContent = isEN ? 'Exam Entry: Select Student' : 'Вход в экзамен: выбор студента';
+      document.getElementById('ui-gate-desc').textContent = isEN
+        ? 'Select your name, confirm compliance with AlmaU Academic Integrity Rules, and click "Confirm" to unlock your individual simulator and start the 50:00 timer.'
+        : 'Выберите свою фамилию из списка, подтвердите соблюдение Правил академической честности AlmaU и нажмите «Подтвердить». После этого откроется ваш индивидуальный симулятор, задания и запустится таймер 50:00.';
+      document.getElementById('ui-select-lbl').textContent = isEN ? 'Student' : 'Студент';
+      document.getElementById('ui-honesty').textContent = isEN
+        ? 'I confirm that I will strictly comply with the Academic Integrity Rules and Code of Ethics of AlmaU. Violations lead to exam annulment (FX grade).'
+        : 'Я подтверждаю, что обязуюсь строго соблюдать Правила академической честности и Этический кодекс AlmaU. Я осознаю, что при списывании или использовании посторонней помощи результаты экзамена аннулируются (оценка FX).';
+      document.getElementById('ui-confirm-btn').textContent = isEN ? 'Confirm & Start Exam' : 'Подтвердить и начать экзамен';
+      document.getElementById('proctor-pill').textContent = isEN ? '⚠ Tab switching is recorded' : '⚠ Выход со вкладки фиксируется';
+      document.getElementById('ui-brief-title').textContent = isEN ? 'Case Context & Data' : 'Контекст кейса и данные';
+      document.getElementById('ui-ref-title').textContent = isEN ? 'Ozempic Price Benchmarks / mo' : 'Ориентиры цен Ozempic / мес';
+      document.getElementById('sim-title').textContent = isEN ? 'Interactive Case Simulator' : 'Интерактивный симулятор кейса';
+      document.getElementById('ui-q1-badge').textContent = isEN ? 'Question 1 • Calculation (35 pts)' : 'Вопрос 1 • Расчёт (35 б.)';
+      document.getElementById('ui-q1-lbl').textContent = isEN ? 'Numeric answer (dot or comma allowed):' : 'Ваш числовой ответ (можно с точкой или запятой):';
+      document.getElementById('ui-q2-badge').textContent = isEN ? 'Question 2 • Chart Analysis (35 pts)' : 'Вопрос 2 • Анализ графика (35 б.)';
+      document.getElementById('ui-q3-badge').textContent = isEN ? 'Question 3 • Scenario & Forecast (30 pts)' : 'Вопрос 3 • Сценарий и прогноз (30 б.)';
+      document.getElementById('ui-submit-hint').textContent = isEN
+        ? 'Double-check your numeric calculation and both written answers, then submit to the instructor gradebook.'
+        : 'Проверьте числовой расчёт, оба текстовых ответа и нажмите кнопку отправки в ведомость преподавателя.';
+      document.getElementById('ui-submit-btn').textContent = isEN ? 'Finish & Submit Answers' : 'Завершить и отправить ответы';
+
+      document.getElementById('btn-lang-ru').className = isEN
+        ? 'px-2.5 py-1 rounded-md font-bold text-slate-400 hover:text-white cursor-pointer'
+        : 'px-2.5 py-1 rounded-md font-bold bg-sky-500 text-slate-950 cursor-pointer';
+      document.getElementById('btn-lang-en').className = isEN
+        ? 'px-2.5 py-1 rounded-md font-bold bg-sky-500 text-slate-950 cursor-pointer'
+        : 'px-2.5 py-1 rounded-md font-bold text-slate-400 hover:text-white cursor-pointer';
+
+      if (state.confirmed) renderCaseWorkspace();
+      updateWordBadge('ans-analysis', 'badge-w-q2', 30, 75);
+      updateWordBadge('ans-forecast', 'badge-w-q3', 25, 65);
+    }
+
+    function renderCaseWorkspace() {
+      const c = CASES[state.caseKey];
+      const L = state.lang;
+      document.getElementById('active-case-tag').textContent = c.tag[L];
+      document.getElementById('active-case-title').textContent = c.title[L];
+      document.getElementById('active-student-info').textContent = `#${state.studentId} — ${state.studentName}`;
+      document.getElementById('case-description').textContent = c.desc[L];
+      document.getElementById('sim-subtitle').textContent = c.simSub[L];
+      document.getElementById('chart-hint').innerHTML = `💡 <span>${c.chartHint[L]}</span>`;
+
+      document.getElementById('case-kpis').innerHTML = c.kpis.map(k => `
+        <div class="subcard p-3">
+          <div class="text-[10px] font-bold uppercase text-slate-400">${k.lbl[L]}</div>
+          <div class="text-base md:text-lg font-black mono mt-0.5 ${k.color}">${k.val}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('q1-prompt').textContent = c.q1[L];
+      document.getElementById('q1-formula').textContent = c.q1.formula;
+      document.getElementById('q1-unit').textContent = c.q1.unit[L];
+      document.getElementById('q2-prompt').textContent = c.q2[L];
+      document.getElementById('q3-prompt').textContent = c.q3[L];
+
+      mountCaseSimulator(state.caseKey);
+    }
+
+    function mountCaseSimulator(key) {
+      if (activeChart) { activeChart.destroy(); activeChart = null; }
+      const ctrl = document.getElementById('sim-controls');
+      const ctx = document.getElementById('caseChart').getContext('2d');
+      const isEN = state.lang === 'en';
+
+      if (key === 'retail_alloc') {
+        ctrl.innerHTML = `
+          <div class="subcard p-3.5">
+            <div class="flex justify-between text-xs font-bold mb-1"><span>${isEN ? 'US List Price ($/mo)' : 'Прейскурант США ($/мес)'}</span><span id="s-v1" class="mono text-sky-400">$936</span></div>
+            <div class="dial-wrap"><input id="s-1" type="range" min="400" max="1100" step="10" value="936" class="dial-slider" />${DIAL_TICKS_HTML}</div>
+          </div>
+          <div class="subcard p-3.5">
+            <div class="flex justify-between text-xs font-bold mb-1"><span>${isEN ? 'PBM Rebate (%)' : 'Скидка PBM / Rebate (%)'}</span><span id="s-v2" class="mono text-rose-400">52%</span></div>
+            <div class="dial-wrap"><input id="s-2" type="range" min="15" max="70" step="1" value="52" class="dial-slider rose" />${DIAL_TICKS_HTML}</div>
+          </div>
+          <div class="subcard p-3.5">
+            <div class="flex justify-between text-xs font-bold mb-1"><span>${isEN ? 'Plant Capacity (M/mo)' : 'Мощность заводов (млн/мес)'}</span><span id="s-v3" class="mono text-emerald-400">12.0</span></div>
+            <div class="dial-wrap"><input id="s-3" type="range" min="6" max="20" step="1" value="12" class="dial-slider emerald" />${DIAL_TICKS_HTML}</div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="subcard p-2"><div class="text-[10px] text-slate-400">Net US</div><div id="r-1" class="mono text-sm font-black text-sky-400">$449</div></div>
+            <div class="subcard p-2"><div class="text-[10px] text-slate-400">${isEN ? 'US Quota' : 'Квота США'}</div><div id="r-2" class="mono text-sm font-black text-amber-400">69%</div></div>
+            <div class="subcard p-2"><div class="text-[10px] text-slate-400">${isEN ? 'Total Rev' : 'Выручка'}</div><div id="r-3" class="mono text-sm font-black text-emerald-400">$4.12B</div></div>
+          </div>`;
+        activeChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: isEN ? ['USA', 'Europe & UK', 'Rest of World'] : ['США', 'Европа и Британия', 'Остальной мир'],
+            datasets: [
+              { label: isEN ? 'Courses (M/mo)' : 'Курсы (млн/мес)', data: [8.3, 2.4, 1.3], backgroundColor: 'rgba(56, 189, 248, 0.85)', borderRadius: 7 },
+              { label: isEN ? 'Revenue ($B/mo)' : 'Выручка ($ млрд)', data: [3.73, 0.24, 0.14], backgroundColor: 'rgba(52, 211, 153, 0.85)', borderRadius: 7 }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            animation: { duration: 250 },
+            scales: {
+              x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
+              y: { beginAtZero: true, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.12)' } }
+            },
+            plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } }
+          }
+        });
+        const upd = () => {
+          const list = +document.getElementById('s-1').value;
+          const reb = +document.getElementById('s-2').value;
+          const cap = +document.getElementById('s-3').value;
+          const net = list * (1 - reb / 100);
+          const ratio = Math.min(0.82, Math.max(0.35, 0.45 + (net - 100) / 1400));
+          const usV = cap * ratio, euV = (cap - usV) * 0.65, rowV = (cap - usV) * 0.35;
+          const usR = (usV * net) / 1000, euR = (euV * 100) / 1000, rowR = (rowV * 110) / 1000;
+          document.getElementById('s-v1').textContent = '$' + list;
+          document.getElementById('s-v2').textContent = reb + '%';
+          document.getElementById('s-v3').textContent = cap.toFixed(1);
+          document.getElementById('r-1').textContent = '$' + Math.round(net);
+          document.getElementById('r-2').textContent = Math.round(ratio * 100) + '%';
+          document.getElementById('r-3').textContent = '$' + (usR + euR + rowR).toFixed(2) + 'B';
+          state.simSnapshot = { list, reb, cap, net: Math.round(net), usQuotaPct: Math.round(ratio * 100) };
+          activeChart.data.datasets[0].data = [Number(usV.toFixed(2)), Number(euV.toFixed(2)), Number(rowV.toFixed(2))];
+          activeChart.data.datasets[1].data = [Number(usR.toFixed(2)), Number(euR.toFixed(2)), Number(rowR.toFixed(2))];
+          activeChart.update();
+        };
+        ['s-1','s-2','s-3'].forEach(id => document.getElementById(id).addEventListener('input', upd));
+        upd();
+      } else if (key === 'fashion_secondary') {
+        ctrl.innerHTML = `
+          <div class="subcard p-3.5">
+            <div class="flex justify-between text-xs font-bold mb-1"><span>${isEN ? 'GLP-1 Uptake (%)' : 'Охват населения GLP-1 (%)'}</span><span id="s-v1" class="mono text-sky-400">11%</span></div>
+            <div class="dial-wrap"><input id="s-1" type="range" min="2" max="30" step="1" value="11" class="dial-slider" />${DIAL_TICKS_HTML}</div>
+          </div>
+          <div class="subcard p-3.5">
+            <div class="flex justify-between text-xs font-bold mb-1"><span>${isEN ? 'Average Weight Loss (%)' : 'Средняя потеря веса (%)'}</span><span id="s-v2" class="mono text-emerald-400">15%</span></div>
+            <div class="dial-wrap"><input id="s-2" type="range" min="5" max="25" step="1" value="15" class="dial-slider emerald" />${DIAL_TICKS_HTML}</div>
+          </div>
+          <div class="subcard p-3.5 text-xs text-slate-300 leading-relaxed">
+            ${isEN ? '<b>Consumer arbitrage:</b> altering a luxury belt costs ~$30–50 vs $1,000 for a new one.' : '<b>Арбитраж потребителя:</b> укоротить ремень в ателье стоит ~$30–50 против $1 000 за новый.'}
+          </div>`;
+        activeChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: isEN
+              ? ['Tailoring & Repair', 'Thrift / Resale', 'Athleisure', 'Traditional Denim', 'Fast Food / Snacks']
+              : ['Ателье и ремонт', 'Секонд-хенд / ресейл', 'Эластичная одежда', 'Традиционный деним', 'Фастфуд и снеки'],
+            datasets: [{ label: isEN ? 'Demand shift (%)' : 'Сдвиг спроса (%)', data: [18.5, 11.2, 7.8, -6.5, -5.2], backgroundColor: ['#34d399', '#14b8a6', '#38bdf8', '#fb7185', '#f43f5e'], borderRadius: 7 }]
+          },
+          options: {
+            indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+            animation: { duration: 250 },
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { min: -25, max: 60, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.12)' } },
+              y: { ticks: { color: '#cbd5e1', font: { size: 11 } }, grid: { display: false } }
+            }
+          }
+        });
+        const upd = () => {
+          const pen = +document.getElementById('s-1').value;
+          const loss = +document.getElementById('s-2').value;
+          document.getElementById('s-v1').textContent = pen + '%';
+          document.getElementById('s-v2').textContent = loss + '%';
+          const f = (pen / 11) * (loss / 15);
+          state.simSnapshot = { pen, loss, tailorShift: +(18.5 * f).toFixed(1) };
+          activeChart.data.datasets[0].data = [18.5, 11.2, 7.8, -6.5, -5.2].map(v => +(v * f).toFixed(1));
+          activeChart.update();
+        };
+        ['s-1','s-2'].forEach(id => document.getElementById(id).addEventListener('input', upd));
+        upd();
+      } else if (key === 'price_discrim') {
+        ctrl.innerHTML = `
+          <div class="subcard p-3.5">
+            <div class="flex justify-between text-xs font-bold mb-1"><span>${isEN ? 'US List Price ($)' : 'Цена в США ($)'}</span><span id="s-v1" class="mono text-rose-400">$936</span></div>
+            <div class="dial-wrap"><input id="s-1" type="range" min="300" max="1200" step="10" value="936" class="dial-slider rose" />${DIAL_TICKS_HTML}</div>
+          </div>
+          <div class="subcard p-3.5">
+            <div class="flex justify-between text-xs font-bold mb-1"><span>${isEN ? 'KZ / EU Benchmark Price ($)' : 'Цена КЗ / ЕС ($)'}</span><span id="s-v2" class="mono text-sky-400">$150</span></div>
+            <div class="dial-wrap"><input id="s-2" type="range" min="80" max="300" step="5" value="150" class="dial-slider" />${DIAL_TICKS_HTML}</div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-center">
+            <div class="subcard p-2.5"><div class="text-[10px] text-slate-400">${isEN ? 'Price Ratio US/KZ' : 'Разрыв цен США/КЗ'}</div><div id="r-1" class="mono text-base font-black text-amber-400">6.2×</div></div>
+            <div class="subcard p-2.5"><div class="text-[10px] text-slate-400">${isEN ? '10×US + 40×KZ' : 'Выручка (10+40 уп.)'}</div><div id="r-2" class="mono text-base font-black text-emerald-400">$15,360</div></div>
+          </div>`;
+        activeChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: isEN ? ['USA (List)', 'USA (Net est.)', 'Kazakhstan', 'Germany', 'UK', 'France'] : ['США (List)', 'США (Net)', 'Казахстан', 'Германия', 'Британия', 'Франция'],
+            datasets: [
+              { label: 'USD / month', data: [936, 449, 150, 103, 93, 83], backgroundColor: ['#fb7185', '#818cf8', '#38bdf8', '#34d399', '#2dd4bf', '#10b981'], borderRadius: 7 },
+              { label: isEN ? 'Uniform $400 Benchmark' : 'Единая цена $400', data: [400, 400, 400, 400, 400, 400], type: 'line', borderColor: '#fbbf24', borderDash: [6, 5], borderWidth: 2, pointRadius: 0 }
+            ]
+          },
+          options: {
+            indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+            animation: { duration: 250 },
+            plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } },
+            scales: {
+              x: { max: 1250, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.12)' } },
+              y: { ticks: { color: '#cbd5e1', font: { size: 11 } }, grid: { display: false } }
+            }
+          }
+        });
+        const upd = () => {
+          const pUs = +document.getElementById('s-1').value;
+          const pKz = +document.getElementById('s-2').value;
+          document.getElementById('s-v1').textContent = '$' + pUs;
+          document.getElementById('s-v2').textContent = '$' + pKz;
+          document.getElementById('r-1').textContent = (pUs / pKz).toFixed(1) + '×';
+          document.getElementById('r-2').textContent = '$' + (10 * pUs + 40 * pKz).toLocaleString('en-US');
+          state.simSnapshot = { pUs, pKz, ratio: +(pUs / pKz).toFixed(2) };
+          activeChart.data.datasets[0].data[0] = pUs;
+          activeChart.data.datasets[0].data[2] = pKz;
+          activeChart.update();
+        };
+        ['s-1','s-2'].forEach(id => document.getElementById(id).addEventListener('input', upd));
+        upd();
+      } else if (key === 'hta_reg') {
+        ctrl.innerHTML = `
+          <div class="subcard p-3.5">
+            <div class="flex justify-between text-xs font-bold mb-1"><span>${isEN ? 'Net Price ($/mo)' : 'Чистая цена курса ($/мес)'}</span><span id="s-v1" class="mono text-sky-400">$450</span></div>
+            <div class="dial-wrap"><input id="s-1" type="range" min="80" max="950" step="10" value="450" class="dial-slider" />${DIAL_TICKS_HTML}</div>
+          </div>
+          <div class="subcard p-3.5">
+            <div class="flex justify-between text-xs font-bold mb-1"><span>${isEN ? 'QALY Gain / year' : 'Прирост QALY / год'}</span><span id="s-v2" class="mono text-amber-400">0.08</span></div>
+            <div class="dial-wrap"><input id="s-2" type="range" min="0.03" max="0.15" step="0.01" value="0.08" class="dial-slider amber" />${DIAL_TICKS_HTML}</div>
+          </div>
+          <div class="subcard p-3.5">
+            <div class="flex justify-between text-xs font-bold mb-1"><span>${isEN ? 'Avoided Cost ($/yr)' : 'Экономия на осложнениях ($/год)'}</span><span id="s-v3" class="mono text-emerald-400">$3,200</span></div>
+            <div class="dial-wrap"><input id="s-3" type="range" min="1000" max="6000" step="200" value="3200" class="dial-slider emerald" />${DIAL_TICKS_HTML}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-900 border border-slate-700 text-center">
+            <div class="text-[10px] text-slate-400 uppercase font-bold">ICER ($ / QALY)</div>
+            <div id="r-1" class="mono text-2xl font-black text-amber-400">$27,500</div>
+            <div id="r-2" class="text-[11px] font-bold text-emerald-400 mt-0.5"></div>
+          </div>`;
+        activeChart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: Array.from({ length: 10 }, (_, i) => isEN ? `Y${i + 1}` : `Год ${i + 1}`),
+            datasets: [
+              { label: isEN ? 'Cumulative GLP-1 Cost ($)' : 'Накопленные затраты ($)', data: [], borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.08)', fill: true, borderWidth: 2.5, pointRadius: 3, tension: 0.25 },
+              { label: isEN ? 'Cumulative Savings ($)' : 'Накопленная экономия ($)', data: [], borderColor: '#34d399', backgroundColor: 'rgba(52,211,153,0.10)', fill: true, borderWidth: 2.5, pointRadius: 3, tension: 0.25 }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            animation: { duration: 250 },
+            scales: {
+              x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.12)' } },
+              y: { beginAtZero: true, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.12)' } }
+            },
+            plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } }
+          }
+        });
+        const upd = () => {
+          const p = +document.getElementById('s-1').value;
+          const q = +document.getElementById('s-2').value;
+          const av = +document.getElementById('s-3').value;
+          const icer = Math.max(0, Math.round((p * 12 - av) / q));
+          document.getElementById('s-v1').textContent = '$' + p;
+          document.getElementById('s-v2').textContent = q.toFixed(2);
+          document.getElementById('s-v3').textContent = '$' + av.toLocaleString('en-US');
+          document.getElementById('r-1').textContent = '$' + icer.toLocaleString('en-US');
+          const st = document.getElementById('r-2');
+          if (icer <= 50000) {
+            st.textContent = isEN ? 'Below $50k WTP — Cost-effective' : 'Ниже порога WTP $50k — Выгодно';
+            st.className = 'text-[11px] font-bold text-emerald-400 mt-0.5';
+          } else {
+            st.textContent = isEN ? 'Above $50k WTP — Rebate needed' : 'Выше порога WTP — Нужна скидка';
+            st.className = 'text-[11px] font-bold text-rose-400 mt-0.5';
+          }
+          state.simSnapshot = { price: p, qaly: q, avoided: av, icer };
+          activeChart.data.datasets[0].data = Array.from({ length: 10 }, (_, i) => p * 12 * (i + 1));
+          activeChart.data.datasets[1].data = Array.from({ length: 10 }, (_, i) => Math.round(av * (i + 1) * (0.7 + 0.06 * (i + 1))));
+          activeChart.update();
+        };
+        ['s-1','s-2','s-3'].forEach(id => document.getElementById(id).addEventListener('input', upd));
+        upd();
+      } else {
+        ctrl.innerHTML = `
+          <div class="subcard p-3.5">
+            <div class="flex justify-between text-xs font-bold mb-1"><span>${isEN ? 'GLP-1 Exports ($B)' : 'Экспорт GLP-1 ($ млрд)'}</span><span id="s-v1" class="mono text-sky-400">37.0</span></div>
+            <div class="dial-wrap"><input id="s-1" type="range" min="15" max="60" step="1" value="37" class="dial-slider" />${DIAL_TICKS_HTML}</div>
+          </div>
+          <div class="subcard p-3.5">
+            <div class="flex justify-between text-xs font-bold mb-1"><span>${isEN ? 'US Revenue Share (%)' : 'Доля выручки из США (%)'}</span><span id="s-v2" class="mono text-emerald-400">58%</span></div>
+            <div class="dial-wrap"><input id="s-2" type="range" min="30" max="75" step="1" value="58" class="dial-slider emerald" />${DIAL_TICKS_HTML}</div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="subcard p-2"><div class="text-[10px] text-slate-400">${isEN ? 'GDP Growth' : 'Рост ВВП'}</div><div id="r-1" class="mono text-sm font-black text-sky-400">+2.5%</div></div>
+            <div class="subcard p-2"><div class="text-[10px] text-slate-400">${isEN ? 'Curr. Acct.' : 'Счёт т.о.'}</div><div id="r-2" class="mono text-sm font-black text-emerald-400">12.3%</div></div>
+            <div class="subcard p-2"><div class="text-[10px] text-slate-400">${isEN ? 'Rate Spread' : 'Спред ставки'}</div><div id="r-3" class="mono text-sm font-black text-amber-400">-40 б.п.</div></div>
+          </div>`;
+        activeChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['2022', '2023', '2024', '2025', '2026 (Sim)'],
+            datasets: [
+              { label: isEN ? 'GDP w/ Pharma (%)' : 'ВВП с фармой (%)', data: [0.4, 0.6, 3.5, 2.5, 2.5], backgroundColor: 'rgba(56, 189, 248, 0.85)', borderRadius: 7 },
+              { label: isEN ? 'GDP ex-Pharma (%)' : 'ВВП без фармы (%)', data: [0.3, 0.0, 1.4, 1.1, 1.1], backgroundColor: 'rgba(100, 116, 139, 0.75)', borderRadius: 7 },
+              { label: isEN ? 'Current Account (%)' : 'Счёт тек. опер. (%)', data: [11.2, 11.0, 12.2, 12.3, 12.3], type: 'line', borderColor: '#34d399', borderWidth: 2.5, yAxisID: 'y1', tension: 0.25 }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            animation: { duration: 250 },
+            scales: {
+              x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
+              y: { beginAtZero: true, max: 5, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.12)' } },
+              y1: { position: 'right', min: 5, max: 16, grid: { drawOnChartArea: false }, ticks: { color: '#34d399' } }
+            },
+            plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } }
+          }
+        });
+        const upd = () => {
+          const exp = +document.getElementById('s-1').value;
+          const us = +document.getElementById('s-2').value;
+          const gdp = 1.1 + (exp / 37) * 1.4;
+          const ca = 7.5 + (exp / 37) * 4.8;
+          const spread = -Math.round(15 + (exp * (us / 100)) * 1.15);
+          document.getElementById('s-v1').textContent = exp.toFixed(1);
+          document.getElementById('s-v2').textContent = us + '%';
+          document.getElementById('r-1').textContent = '+' + gdp.toFixed(1) + '%';
+          document.getElementById('r-2').textContent = ca.toFixed(1) + '%';
+          document.getElementById('r-3').textContent = spread + (isEN ? ' bps' : ' б.п.');
+          state.simSnapshot = { exp, usShare: us, gdp: +gdp.toFixed(2), ca: +ca.toFixed(2), spread };
+          activeChart.data.datasets[0].data[4] = +gdp.toFixed(2);
+          activeChart.data.datasets[2].data[4] = +ca.toFixed(2);
+          activeChart.update();
+        };
+        ['s-1','s-2'].forEach(id => document.getElementById(id).addEventListener('input', upd));
+        upd();
+      }
+    }
+
+    function startTimer() {
+      if (timerInt) clearInterval(timerInt);
+      const el = document.getElementById('exam-timer');
+      const tick = () => {
+        if (state.submitted) {
+          el.textContent = state.lang === 'en' ? 'DONE' : 'ОТПРАВЛЕНО';
+          el.className = 'mono text-sm font-extrabold text-emerald-400';
+          clearInterval(timerInt);
+          return;
+        }
+        const rem = Math.max(0, EXAM_DURATION_MS - (Date.now() - state.startTimeMs));
+        const m = Math.floor(rem / 60000), s = Math.floor((rem % 60000) / 1000);
+        el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+        if (rem <= 5 * 60000) el.className = 'mono text-sm font-extrabold text-rose-400';
+        if (rem === 0 && !state.submitted) submitExam();
+      };
+      tick();
+      timerInt = setInterval(tick, 1000);
+    }
+
+    function toggleCalc() {
+      let box = document.getElementById('calc-float');
+      if (box) { box.remove(); return; }
+      box = document.createElement('div');
+      box.id = 'calc-float';
+      box.style.cssText = 'position:fixed;top:88px;right:20px;z-index:9999;width:265px;background:#141821;border:1px solid #38bdf8;border-radius:14px;padding:12px;box-shadow:0 16px 40px rgba(0,0,0,0.7);font-family:JetBrains Mono,monospace;color:#f8fafc;user-select:none;';
+      box.innerHTML = `
+        <div id="calc-drag" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;color:#38bdf8;font-weight:700;cursor:move;">
+          <span>⠿ 🧮 CALCULATOR</span>
+          <button id="calc-x" type="button" style="background:none;border:none;color:#94a3b8;font-size:15px;cursor:pointer;">✕</button>
+        </div>
+        <input id="calc-d" type="text" readonly value="0" style="width:100%;background:#090d16;border:1px solid #334155;border-radius:8px;padding:8px;text-align:right;font-size:18px;color:#34d399;margin-bottom:8px;" />
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+          ${['C','(',')','/','7','8','9','*','4','5','6','-','1','2','3','+','0','.','⌫','='].map(k =>
+            `<button type="button" data-k="${k}" style="padding:8px 0;border-radius:7px;border:1px solid #2c3547;background:${k==='='?'#38bdf8':k==='C'?'#7f1d1d':'#1f2532'};color:${k==='='?'#090d16':'#f8fafc'};font-weight:700;cursor:pointer;">${k}</button>`
+          ).join('')}
+        </div>`;
+      document.body.appendChild(box);
+      document.getElementById('calc-x').onclick = () => box.remove();
+      const drag = document.getElementById('calc-drag');
+      let on = false, ox = 0, oy = 0;
+      drag.addEventListener('mousedown', e => {
+        if (e.target.id === 'calc-x') return;
+        on = true;
+        const r = box.getBoundingClientRect();
+        box.style.right = 'auto'; box.style.left = r.left + 'px'; box.style.top = r.top + 'px';
+        ox = e.clientX - r.left; oy = e.clientY - r.top;
+      });
+      document.addEventListener('mousemove', e => {
+        if (!on) return;
+        box.style.left = Math.max(6, Math.min(window.innerWidth - 270, e.clientX - ox)) + 'px';
+        box.style.top = Math.max(6, Math.min(window.innerHeight - 320, e.clientY - oy)) + 'px';
+      });
+      document.addEventListener('mouseup', () => on = false);
+      const disp = document.getElementById('calc-d');
+      let expr = '';
+      box.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => {
+        const k = b.dataset.k;
+        if (k === 'C') { expr = ''; disp.value = '0'; }
+        else if (k === '⌫') { expr = expr.slice(0, -1); disp.value = expr || '0'; }
+        else if (k === '=') {
+          try {
+            if (/^[0-9+\-*/().\s]+$/.test(expr)) {
+              const res = Function('"use strict";return (' + expr + ')')();
+              expr = String(Math.round(res * 10000) / 10000);
+              disp.value = expr;
+            }
+          } catch { disp.value = 'Error'; expr = ''; }
+        } else { expr += k; disp.value = expr; }
+      });
+    }
+
+    async function submitExam() {
+      const btn = document.getElementById('btn-submit');
+      const stEl = document.getElementById('submit-status');
+      const numVal = document.getElementById('ans-num').value.trim();
+      const analysis = document.getElementById('ans-analysis').value.trim();
+      const forecast = document.getElementById('ans-forecast').value.trim();
+
+      const payload = {
+        course: 'Industrial Economics (GLP-1 Case)',
+        studentId: state.studentId,
+        studentName: state.studentName,
+        caseKey: state.caseKey,
+        lang: state.lang,
+        startTimeMs: state.startTimeMs,
+        tabLeaves: state.tabLeaves,
+        simSnapshot: state.simSnapshot,
+        numAnswer: numVal,
+        analysisEssay: analysis,
+        forecastEssay: forecast
+      };
+
+      btn.disabled = true;
+      stEl.innerHTML = `<span class="text-sky-400">${state.lang === 'en' ? '⏳ Sending...' : '⏳ Отправка...'}</span>`;
+
+      try {
+        await fetch(EXAM_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        state.submitted = true;
+        stEl.innerHTML = `<span class="text-emerald-400">${state.lang === 'en' ? '✅ Submitted to gradebook!' : '✅ Ответы отправлены в таблицу!'}</span>`;
+      } catch (e) {
+        stEl.innerHTML = `<span class="text-rose-400">${state.lang === 'en' ? '⚠ Network error. Try again.' : '⚠ Ошибка сети. Попробуйте ещё раз.'}</span>`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById('btn-lang-ru').onclick = () => { state.lang = 'ru'; applyStaticI18N(); };
+    document.getElementById('btn-lang-en').onclick = () => { state.lang = 'en'; applyStaticI18N(); };
+    document.getElementById('btn-calc').onclick = toggleCalc;
+    document.getElementById('btn-submit').onclick = submitExam;
+    document.getElementById('ans-analysis').addEventListener('input', () => updateWordBadge('ans-analysis', 'badge-w-q2', 30, 75));
+    document.getElementById('ans-forecast').addEventListener('input', () => updateWordBadge('ans-forecast', 'badge-w-q3', 25, 65));
+
+    document.getElementById('btn-confirm').onclick = () => {
+      const cb = document.getElementById('honesty-cb');
+      const sel = document.getElementById('student-select');
+      const err = document.getElementById('gate-err');
+      if (!cb.checked) {
+        err.textContent = state.lang === 'en' ? 'Please confirm the Academic Integrity Rules first.' : 'Сначала отметьте согласие с Правилами академической честности.';
+        return;
+      }
+      const id = Number(sel.value);
+      const found = STUDENTS.find(s => s.id === id);
+      if (!found) {
+        err.textContent = state.lang === 'en' ? 'Please select your name from the list.' : 'Выберите свою фамилию из списка.';
+        return;
+      }
+      err.textContent = '';
+      state.studentId = found.id;
+      state.studentName = found.name;
+      state.caseKey = found.caseKey;
+      state.confirmed = true;
+      state.startTimeMs = Date.now();
+      document.getElementById('gate-card').classList.add('hidden');
+      document.getElementById('workspace').classList.remove('hidden');
+      renderCaseWorkspace();
+      startTimer();
+    };
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden || !state.confirmed || state.submitted || state.studentId <= 0) return;
+      state.tabLeaves += 1;
+      alert(state.lang === 'en'
+        ? `Warning #${state.tabLeaves}: Tab switch recorded! Penalty at 3 leaves: -${PENALTY_3_LEAVES} pts.`
+        : `Предупреждение №${state.tabLeaves}: Выход со вкладки зафиксирован! При 3 выходах штраф −${PENALTY_3_LEAVES} баллов.`);
+    });
+
+    populateStudents();
+    applyStaticI18N();
+  </script>
+</body>
+</html>
